@@ -55,9 +55,15 @@
   .habit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; margin-bottom: 10px; }
   .habit-head-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
   .habit-icon-circle {
-    width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center;
+    width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center;
     justify-content: center; font-size: 20px; flex-shrink: 0;
     background: rgba(var(--card-rgb), 0.2); border: 2px solid rgba(var(--card-rgb), 0.65);
+    cursor: pointer; position: relative;
+  }
+  .habit-icon-circle.done-today {
+    background: rgb(var(--card-rgb));
+    color: #000;
+    box-shadow: 0 0 10px rgba(var(--card-rgb), 0.55);
   }
   .habit-titles { min-width: 0; flex: 1; }
   .habit-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -68,14 +74,10 @@
     background: rgba(255,255,255,0.06); border: none; color: #8e8e93; width: 20px; height: 20px;
     border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-  .del-habit-btn:active { background: rgba(239,68,68,0.25); color: #ef4444; }
-  .quick-check-btn {
-    position: absolute; bottom: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
-    background: rgba(var(--card-rgb), 0.25); border: 1px solid rgba(var(--card-rgb), 0.6);
-    color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center;
-    cursor: pointer; z-index: 5;
+  .rem-time-badge {
+    background: rgba(255,255,255,0.06); border: none; color: #a1a1aa; border-radius: 999px;
+    padding: 2px 6px; font-size: 9px; font-weight: 600; cursor: pointer;
   }
-  .quick-check-btn.done { background: rgb(var(--card-rgb)); color: #000; }
   .mini-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: auto; }
   .day-cell {
     aspect-ratio: 1 / 1; border-radius: 5px; background: rgba(var(--card-rgb), 0.14);
@@ -135,7 +137,7 @@
   .modal-close { width: 34px; height: 34px; border-radius: 50%; background: #27272a; border: none; color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .input-field { width: 100%; padding: 13px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: #0e0e10; color: #fff; font-size: 15px; outline: none; margin-bottom: 10px; }
   .row-btns { display: flex; gap: 8px; margin-bottom: 10px; }
-  .emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-height: 160px; overflow-y: auto; margin-bottom: 12px; padding-right: 4px; }
+  .emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-height: 165px; overflow-y: auto; margin-bottom: 12px; padding-right: 4px; }
   .emoji-choice { width: 100%; aspect-ratio: 1; border-radius: 10px; background: #222226; border: 1px solid transparent; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
   .emoji-choice.active { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.18); }
   .btn-primary { width: 100%; padding: 15px; border-radius: 16px; border: none; background: var(--accent); color: #000; font-size: 16px; font-weight: 700; cursor: pointer; }
@@ -170,11 +172,27 @@
       <input class="input-field" style="margin:0;flex:1;" id="newCatInline" placeholder="Новая категория...">
       <button class="btn-accent" onclick="addCategoryFromModal()">+ Добавить</button>
     </div>
-    <label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Напоминание в</label>
+    <label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Напоминание в это время (необязательно)</label>
     <input type="time" id="newHabitTime" class="input-field" style="margin-bottom:12px;">
-    <input class="input-field" id="emojiSearch" placeholder="Поиск эмодзи (например: спорт, сон)..." oninput="renderEmojiGrid()">
+    <input class="input-field" id="emojiSearch" placeholder="Поиск эмодзи (спорт, сон, чтение...)" oninput="renderEmojiGrid()">
     <div class="emoji-grid" id="emojiGrid"></div>
     <button class="btn-primary" onclick="createHabit()">Создать привычку</button>
+  </div>
+</div>
+
+<!-- Модалка времени напоминания привычки -->
+<div class="modal-backdrop" id="reminderModal" onclick="if(event.target===this) closeReminderModal()">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h2 style="font-size:19px;" id="reminderModalTitle">Напоминание</h2>
+      <button class="modal-close" onclick="closeReminderModal()">✕</button>
+    </div>
+    <label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Время напоминания</label>
+    <input type="time" id="editHabitTime" class="input-field">
+    <div class="row-btns">
+      <button class="btn-primary" style="flex:1;" onclick="saveHabitReminder()">Сохранить</button>
+      <button class="btn-accent" style="background:#27272a;color:#ef4444;" onclick="clearHabitReminder()">Убрать</button>
+    </div>
   </div>
 </div>
 
@@ -212,15 +230,24 @@
     { id:'buy1', title:'Первая заморозка', desc:'Купи заморозку в магазине', reward:30 }
   ];
 
-  // База эмодзи с русскими ключевыми словами
+  // База эмодзи с поиском на русском (~120 шт)
   const EMOJI_DB = [
-    {e:'📔',k:'дневник запись книга'}, {e:'💪',k:'спорт сила мышцы'}, {e:'🏋️',k:'турник штанга зал'}, {e:'🧘',k:'растяжка йога медитация'},
-    {e:'📚',k:'читать книга учеба'}, {e:'🚿',k:'душ холодный вода'}, {e:'💧',k:'вода пить жажда'}, {e:'🏃',k:'бег кардио'}, {e:'🧠',k:'мозг ум развиваться'},
-    {e:'🥗',k:'еда салат здоровье'}, {e:'😴',k:'сон спать отдых'}, {e:'🎯',k:'цель фокус'}, {e:'🚭',k:'не курить вред'}, {e:'💻',k:'работа компьютер'},
-    {e:'🎨',k:'рисовать творчество'}, {e:'🎸',k:'гитара музыка'}, {e:'🌙',k:'ночь луна'}, {e:'☀️',k:'утро солнце'}, {e:'⏰',k:'будильник время'},
-    {e:'📝',k:'писать заметки'}, {e:'🧹',k:'уборка чистота'}, {e:'💰',k:'деньги финансы'}, {e:'🧘‍♂️',k:'медитация'}, {e:'🚶',k:'ходить прогулка'},
-    {e:'🚴',k:'велосипед'}, {e:'🏊',k:'плавать бассейн'}, {e:'🤸',k:'зарядка'}, {e:'🧗',k:'скалолазание'}, {e:'⚽',k:'футбол'}, {e:'🏀',k:'баскетбол'},
-    {e:'🎾',k:'теннис'}, {e:'🏐',k:'волейбол'}, {e:'🥊',k:'бокс'}, {e:'🧴',k:'уход кожа'}, {e:'🦷',k:'зубы чистка'}, {e:'💤',k:'сон'}, {e:'🌅',k:'рассвет'}, {e:'🌇',k:'закат'}
+    {e:'📔',k:'дневник запись блокнот'}, {e:'💪',k:'спорт сила мышцы зал'}, {e:'🏋️',k:'турник штанга тренировка'}, {e:'🧘',k:'растяжка йога медитация'},
+    {e:'📚',k:'читать книга учеба уроки'}, {e:'🚿',k:'душ холодный вода утро'}, {e:'💧',k:'вода пить жажда стакан'}, {e:'🏃',k:'бег кардио пробежка'},
+    {e:'🧠',k:'мозг ум развиваться память'}, {e:'🥗',k:'еда салат здоровье овощи'}, {e:'😴',k:'сон спать отдых кровать'}, {e:'🎯',k:'цель фокус план'},
+    {e:'🚭',k:'не курить сигареты вред'}, {e:'💻',k:'работа компьютер код'}, {e:'🎨',k:'рисовать творчество хобби'}, {e:'🎸',k:'гитара музыка инструмент'},
+    {e:'🌙',k:'ночь луна вечер'}, {e:'☀️',k:'утро солнце рассвет'}, {e:'⏰',k:'будильник время рано встать'}, {e:'📝',k:'писать заметки конспект'},
+    {e:'🧹',k:'уборка чистота дом'}, {e:'💰',k:'деньги финансы копить'}, {e:'🚶',k:'ходить прогулка шаги улица'}, {e:'🚴',k:'велосипед спорт'},
+    {e:'🏊',k:'плавать бассейн море'}, {e:'🤸',k:'зарядка разминка утро'}, {e:'🧗',k:'скалолазание турники'}, {e:'⚽',k:'футбол мяч'},
+    {e:'🏀',k:'баскетбол мяч'}, {e:'🎾',k:'теннис ракетка'}, {e:'🏐',k:'волейбол'}, {e:'🥊',k:'бокс груша'}, {e:'🧴',k:'уход кожа крем'},
+    {e:'🦷',k:'зубы чистка паста'}, {e:'💤',k:'сон отдых ночь'}, {e:'🌅',k:'рассвет утро солнце'}, {e:'🌇',k:'закат вечер'}, {e:'🥛',k:'молоко вода пить'},
+    {e:'🍎',k:'яблоко фрукты витамины'}, {e:'🍳',k:'завтрак готовить яйца'}, {e:'🥦',k:'брокколи овощи еда'}, {e:'🍵',k:'чай зеленый пить'}, {e:'☕',k:'кофе утро'}, {e:'🍺',k:'алкоголь пиво не пить отказ'},
+    {e:'🚬',k:'курение сигареты отказ'}, {e:'📱',k:'телефон соцсети экран детокс'}, {e:'🎮',k:'игры компьютер гейминг'}, {e:'📺',k:'телевизор сериалы'}, {e:'🌐',k:'английский язык учить'}, {e:'🗣️',k:'говорить речь язык'},
+    {e:'✍️',k:'писать текст ручка'}, {e:'📖',k:'читать книга'}, {e:'🧩',k:'головоломка логика'}, {e:'♟️',k:'шахматы думать'}, {e:'🔬',k:'наука опыты'}, {e:'🧪',k:'химия лаборатория'},
+    {e:'🩺',k:'здоровье врач'}, {e:'💊',k:'витамины таблетки'}, {e:'🛌',k:'сон кровать лечь рано'}, {e:'🛏️',k:'заправить кровать'}, {e:'🧼',k:'мыть руки гигиена'}, {e:'🪥',k:'зубы чистка'},
+    {e:'🧺',k:'стирка одежда'}, {e:'🍽️',k:'посуда мыть'}, {e:'🗑️',k:'мусор вынести'}, {e:'🪴',k:'растения поливать цветы'}, {e:'🐕',k:'собака гулять питомец'}, {e:'🐈',k:'кот питомец'},
+    {e:'👨‍👩‍👧',k:'семья время'}, {e:'📞',k:'позвонить родители связь'}, {e:'✉️',k:'почта письмо'}, {e:'🤝',k:'помощь друзья'}, {e:'🎁',k:'подарок добро'}, {e:'🙏',k:'благодарность молитва'},
+    {e:'🧘‍♂️',k:'медитация дыхание'}, {e:'🌬️',k:'дыхание воздух'}, {e:'🧊',k:'холод лед'}, {e:'🔥',k:'огонь стрик жара'}, {e:'⚡',k:'энергия сила'}, {e:'💡',k:'идея свет'}, {e:'📅',k:'календарь план'}, {e:'✅',k:'сделать галочка'}, {e:'❤️',k:'любовь сердце'}, {e:'🧡',k:'добро сердце'}, {e:'⭐',k:'звезда цель'}, {e:'🏆',k:'победа кубок'}, {e:'🥇',k:'медаль первое место'}, {e:'📈',k:'рост прогресс график'}, {e:'📉',k:'меньше отказ'}, {e:'⚖️',k:'вес диета баланс'}, {e:'📏',k:'измерение'}, {e:'💼',k:'работа бизнес'}, {e:'🛠️',k:'ремонт инструмент'}, {e:'🔧',k:'починить'}, {e:'🧹',k:'уборка'}, {e:'🚗',k:'машина вождение'}, {e:'✈️',k:'путешествие самолет'}, {e:'🏕️',k:'поход природа'}, {e:'🌊',k:'море океан'}, {e:'🏔️',k:'горы поход'}, {e:'🌲',k:'лес природа'}, {e:'🌱',k:'рост растение начало'}, {e:'🍀',k:'удача'}, {e:'🎵',k:'музыка песня'}, {e:'🎧',k:'наушники аудио подкаст'}, {e:'📷',k:'фото камера'}, {e:'🎬',k:'видео фильм'}, {e:'🧵',k:'шитье рукоделие'}, {e:'🪵',k:'дерево работа'}, {e:'🔨',k:'молоток'}, {e:'🍲',k:'суп готовить'}, {e:'🥩',k:'мясо белок'}, {e:'🍞',k:'хлеб выпечка'}, {e:'🍰',k:'сладкое сахар отказ'}, {e:'🚫',k:'запрет отказ'}, {e:'🛑',k:'стоп'}, {e:'🔄',k:'повторение привычка'}, {e:'⏳',k:'время таймер'}, {e:'⏱️',k:'секундомер тренировка'}
   ];
 
   function todayStr() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
@@ -234,12 +261,58 @@
       lastReconcileDate: todayStr(),
       settings:{ accentHex:'#3b82f6', bgKey:'oled', customBgHex:'', brightCards:true },
       activeCategory:'all', currentTab:'month',
-      globalReminder:{ enabled:true, time:'09:00' }
+      globalReminder:{ enabled:false, time:'09:00' }
     };
   }
   let state = defaultState();
-  try { const saved=localStorage.getItem(STORAGE_KEY); if(saved){ const p=JSON.parse(saved); state=Object.assign(defaultState(),p); state.settings=Object.assign(defaultState().settings,p.settings||{}); state.globalReminder=Object.assign(defaultState().globalReminder,p.globalReminder||{}); } } catch(e){}
+  try {
+    let saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) saved = localStorage.getItem('habit_pro_v3');
+    if (saved) {
+      const p = JSON.parse(saved);
+      state = Object.assign(defaultState(), p);
+      state.settings = Object.assign(defaultState().settings, p.settings || {});
+      state.globalReminder = Object.assign(defaultState().globalReminder, p.globalReminder || {});
+    }
+  } catch(e){}
+
   function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+  // Синхронизация с виджетом и уведомлениями
+  function pushToNative() {
+    if (!window.AndroidBridge) return;
+    try {
+      const today = todayStr();
+      const summary = state.habits.map(h => ({
+        id: h.id,
+        name: h.name,
+        icon: h.icon,
+        colorHex: h.colorHex,
+        doneToday: !!h.done[today],
+        reminderTime: h.reminderTime || ''
+      }));
+      window.AndroidBridge.saveHabitsJson(JSON.stringify(summary));
+      window.AndroidBridge.saveGlobalReminder(state.globalReminder.enabled ? 1 : 0, state.globalReminder.time || '09:00');
+    } catch(e){}
+  }
+
+  function syncWidgetMarks() {
+    if (!window.AndroidBridge) return;
+    try {
+      const raw = window.AndroidBridge.consumeWidgetMarks();
+      if (!raw || raw === '{}') return;
+      const marks = JSON.parse(raw);
+      const keys = Object.keys(marks);
+      if (keys.length === 0) return;
+      keys.forEach(idStr => {
+        const id = Number(idStr);
+        const date = marks[idStr];
+        const h = state.habits.find(x => x.id === id);
+        if (h && date && !h.done[date]) h.done[date] = true;
+      });
+      save();
+    } catch(e){}
+  }
 
   function reconcileFreezes() {
     const today=todayStr(), yesterday=addDays(today,-1);
@@ -276,9 +349,9 @@
   function toggleDone(habitId, dStr) {
     if(dStr>todayStr()) return; const h=state.habits.find(x=>x.id===habitId); if(!h) return;
     if(h.frozen[dStr]) delete h.frozen[dStr]; else if(h.done[dStr]) delete h.done[dStr]; else h.done[dStr]=true;
-    vibrate(); checkQuests(); save(); render();
+    vibrate(); checkQuests(); save(); pushToNative(); render();
   }
-  function buyFreeze(count,price){ if(state.coins<price){ alert('Недостаточно монет 🪙'); return; } state.coins-=price; state.freezes+=count; state.boughtFreezeOnce=true; vibrate(20); checkQuests(); save(); render(); }
+  function buyFreeze(count,price){ if(state.coins<price){ alert('Недостаточно монет 🪙'); return; } state.coins-=price; state.freezes+=count; state.boughtFreezeOnce=true; vibrate(20); checkQuests(); save(); pushToNative(); render(); }
   function continueReward(){ if(state.rewardQueue.length>0){ state.rewardQueue.shift(); save(); render(); } }
   function switchTab(tab){ if(state.currentTab===tab) return; state.currentTab=tab; save(); try{history.pushState({tab},'');}catch(e){} render(); }
   function setCategory(cat){ state.activeCategory=(state.activeCategory===cat&&cat!=='all')?'all':cat; save(); render(); }
@@ -287,13 +360,13 @@
   function renderEmojiGrid() {
     const q=(document.getElementById('emojiSearch')?.value||'').toLowerCase().trim();
     const filtered=q?EMOJI_DB.filter(x=>x.k.includes(q)):EMOJI_DB;
-    document.getElementById('emojiGrid').innerHTML=filtered.slice(0,60).map(x=>
+    document.getElementById('emojiGrid').innerHTML=filtered.slice(0,90).map(x=>
       `<button class="emoji-choice ${x.e===selectedEmoji?'active':''}" onclick="pickEmoji('${x.e}')">${x.e}</button>`
-    ).join('');
+    ).join('') || '<div style="grid-column:1/-1;color:#71717a;font-size:13px;">Ничего не найдено</div>';
   }
   function pickEmoji(e){ selectedEmoji=e; renderEmojiGrid(); }
   function refreshCategorySelect(){ const sel=document.getElementById('newHabitCat'); sel.innerHTML='<option value="">Без категории</option>'+state.categories.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); }
-  function openAddModal(){ selectedEmoji=EMOJI_DB[Math.floor(Math.random()*EMOJI_DB.length)].e; document.getElementById('newHabitName').value=''; document.getElementById('newCatInline').value=''; document.getElementById('newHabitTime').value=''; refreshCategorySelect(); renderEmojiGrid(); document.getElementById('addModal').classList.add('open'); try{history.pushState({modal:'add'},'');}catch(e){} }
+  function openAddModal(){ selectedEmoji=EMOJI_DB[Math.floor(Math.random()*EMOJI_DB.length)].e; document.getElementById('newHabitName').value=''; document.getElementById('newCatInline').value=''; document.getElementById('newHabitTime').value=''; document.getElementById('emojiSearch').value=''; refreshCategorySelect(); renderEmojiGrid(); document.getElementById('addModal').classList.add('open'); try{history.pushState({modal:'add'},'');}catch(e){} }
   function closeAddModal(fromBack=false){ document.getElementById('addModal').classList.remove('open'); if(!fromBack){ try{history.back();}catch(e){} } }
   function addCategoryFromModal(){ const inp=document.getElementById('newCatInline'); const name=inp.value.trim(); if(!name) return; if(!state.categories.includes(name)){ state.categories.push(name); save(); } inp.value=''; refreshCategorySelect(); document.getElementById('newHabitCat').value=name; }
   function addCategoryPrompt(){ const name=prompt('Название новой категории:'); if(!name) return; const clean=name.trim(); if(!clean) return; if(!state.categories.includes(clean)){ state.categories.push(clean); save(); render(); } }
@@ -307,11 +380,53 @@
     const colorIdx=Math.floor(Math.random()*PRESET_COLORS.length);
     const id=Date.now();
     state.habits.push({ id, name, cat, icon:selectedEmoji, colorHex:PRESET_COLORS[colorIdx], createdAt:todayStr(), done:{}, frozen:{}, reminderTime:time||'' });
-    vibrate(15); checkQuests(); save();
+    vibrate(15); checkQuests(); save(); pushToNative();
     if(time && window.AndroidBridge){ const [h,m]=time.split(':').map(Number); window.AndroidBridge.scheduleHabitReminder(id, name, h, m); }
     closeAddModal();
   }
-  function deleteHabit(id){ const h=state.habits.find(x=>x.id===id); if(!h) return; if(!confirm(`Удалить привычку "${h.name}"?`)) return; state.habits=state.habits.filter(x=>x.id!==id); if(window.AndroidBridge) window.AndroidBridge.cancelHabitReminder(id); save(); render(); }
+  function deleteHabit(id){ const h=state.habits.find(x=>x.id===id); if(!h) return; if(!confirm(`Удалить привычку "${h.name}"?`)) return; state.habits=state.habits.filter(x=>x.id!==id); if(window.AndroidBridge) window.AndroidBridge.cancelHabitReminder(id); save(); pushToNative(); render(); }
+
+  let editingReminderHabitId = null;
+  function openReminderModal(id) {
+    const h = state.habits.find(x => x.id === id);
+    if (!h) return;
+    editingReminderHabitId = id;
+    document.getElementById('reminderModalTitle').textContent = '⏰ ' + h.name;
+    document.getElementById('editHabitTime').value = h.reminderTime || '';
+    document.getElementById('reminderModal').classList.add('open');
+    try { history.pushState({modal:'reminder'}, ''); } catch(e){}
+  }
+  function closeReminderModal(fromBack=false) {
+    document.getElementById('reminderModal').classList.remove('open');
+    editingReminderHabitId = null;
+    if (!fromBack) { try { history.back(); } catch(e){} }
+  }
+  function saveHabitReminder() {
+    const h = state.habits.find(x => x.id === editingReminderHabitId);
+    if (!h) return;
+    const tm = document.getElementById('editHabitTime').value;
+    h.reminderTime = tm || '';
+    save(); pushToNative();
+    if (window.AndroidBridge) {
+      if (tm) {
+        const [hh, mm] = tm.split(':').map(Number);
+        window.AndroidBridge.scheduleHabitReminder(h.id, h.name, hh, mm);
+      } else {
+        window.AndroidBridge.cancelHabitReminder(h.id);
+      }
+    }
+    closeReminderModal();
+    render();
+  }
+  function clearHabitReminder() {
+    const h = state.habits.find(x => x.id === editingReminderHabitId);
+    if (!h) return;
+    h.reminderTime = '';
+    if (window.AndroidBridge) window.AndroidBridge.cancelHabitReminder(h.id);
+    save(); pushToNative();
+    closeReminderModal();
+    render();
+  }
 
   const MONTH_NAMES=['янв.','фев.','мар.','апр.','мая','июн.','июл.','авг.','сен.','окт.','ноя.','дек.'];
   function renderMonthGrid(h,y,m){ const dim=new Date(y,m+1,0).getDate(), today=todayStr(); let html=''; for(let d=1;d<=dim;d++){ const ds=dateStr(y,m,d); let cls='day-cell'; if(ds>today)cls+=' future'; else if(h.frozen[ds])cls+=' frozen'; else if(h.done[ds])cls+=' done'; if(ds===today)cls+=' today'; const sym=h.frozen[ds]?'❄':(h.done[ds]?'✓':''); html+=`<div class="${cls}" onclick="toggleDone(${h.id},'${ds}')">${sym}</div>`; } return html; }
@@ -343,7 +458,7 @@
               <div class="habit-card" style="--card-rgb: ${rgb}">
                 <div class="habit-top">
                   <div class="habit-head-left">
-                    <div class="habit-icon-circle" style="--card-rgb: ${rgb}">${h.icon}</div>
+                    <div class="habit-icon-circle ${doneToday?'done-today':''}" style="--card-rgb: ${rgb}" onclick="toggleDone(${h.id},'${today}')" title="Отметить сегодня">${doneToday?'✓':h.icon}</div>
                     <div class="habit-titles">
                       <div class="habit-name">${escapeHtml(h.name)}</div>
                       <div class="habit-month">${ml}</div>
@@ -352,10 +467,10 @@
                   <div class="habit-actions">
                     <div class="streak-badge">🔥 ${streak}</div>
                     <button class="del-habit-btn" onclick="deleteHabit(${h.id})">✕</button>
+                    <button class="rem-time-badge" onclick="openReminderModal(${h.id})">${h.reminderTime ? '⏰ '+h.reminderTime : '⏰'}</button>
                   </div>
                 </div>
                 <div class="mini-month" style="--card-rgb: ${rgb}">${renderMonthGrid(h,y,m)}</div>
-                <button class="quick-check-btn ${doneToday?'done':''}" onclick="toggleDone(${h.id},'${today}')">${doneToday?'✓':'+ '}</button>
               </div>
             `;
           }).join('')}
@@ -405,7 +520,12 @@
   function renderOptionsView() {
     return `
       <div class="top-header"><div class="page-title">Опции</div></div>
-      <div class="section-box"><div class="section-title">🔔 Общие напоминания</div><div class="reminder-row"><span>Включить общие напоминания</span><input type="checkbox" id="globalReminderToggle" ${state.globalReminder.enabled?'checked':''} onchange="saveGlobalReminder()"></div><label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Время общего напоминания</label><input type="time" id="globalReminderTime" class="input-field" value="${state.globalReminder.time||'09:00'}" onchange="saveGlobalReminder()"></div>
+      <div class="section-box">
+        <div class="section-title">🔔 Общее напоминание</div>
+        <div class="reminder-row"><span>Включить общее напоминание</span><input type="checkbox" id="globalReminderToggle" ${state.globalReminder.enabled?'checked':''} onchange="saveGlobalReminder()"></div>
+        <label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Время общего напоминания</label>
+        <input type="time" id="globalReminderTime" class="input-field" value="${state.globalReminder.time||'09:00'}" onchange="saveGlobalReminder()">
+      </div>
       <div class="section-box"><div class="section-title">📂 Категории</div><div class="row-btns"><input class="input-field" style="margin:0;flex:1;" id="optNewCat" placeholder="Новая категория..."><button class="btn-accent" onclick="addCategoryFromOptions()">+ Добавить</button></div>${state.categories.length===0?'<p style="font-size:13px;color:var(--text-dim);">Категорий пока нет</p>':''}${state.categories.map(c=>`<div class="cat-manage-row"><span>${escapeHtml(c)}</span><button class="del-habit-btn" onclick="deleteCategory('${escapeHtml(c)}')">✕</button></div>`).join('')}</div>
       <div class="section-box"><div class="section-title">🎨 Цвет интерфейса</div><div class="color-grid">${PRESET_COLORS.map(hex=>`<div class="color-swatch ${state.settings.accentHex.toLowerCase()===hex.toLowerCase()?'active':''}" style="background:${hex}" onclick="setAccent('${hex}')"></div>`).join('')}<label class="color-wheel-label"><input type="color" value="${state.settings.accentHex}" oninput="setAccent(this.value)"></label></div></div>
       <div class="section-box"><div class="section-title">🌌 Фон приложения</div><div class="theme-grid">${BACKGROUNDS.map(b=>`<button class="theme-btn ${state.settings.bgKey===b.key?'active':''}" onclick="setBg('${b.key}')">${b.label}</button>`).join('')}<label class="theme-btn ${state.settings.bgKey==='custom'?'active':''}" style="position:relative;overflow:hidden;">Свой фон<input type="color" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;" value="${state.settings.customBgHex||'#101018'}" oninput="setCustomBg(this.value)"></label></div></div>
@@ -417,18 +537,18 @@
   function saveGlobalReminder() {
     const en=document.getElementById('globalReminderToggle').checked;
     const tm=document.getElementById('globalReminderTime').value;
-    state.globalReminder={enabled:en, time:tm}; save();
+    state.globalReminder={enabled:en, time:tm}; save(); pushToNative();
     if(window.AndroidBridge){
       if(en){ const [h,m]=tm.split(':').map(Number); window.AndroidBridge.scheduleGlobalReminder(h,m); }
-      else { window.AndroidBridge.cancelHabitReminder(9999); }
+      else { window.AndroidBridge.cancelGlobalReminder(); }
     }
   }
   function addCategoryFromOptions(){ const inp=document.getElementById('optNewCat'); const name=inp.value.trim(); if(!name) return; if(!state.categories.includes(name)){ state.categories.push(name); save(); render(); } }
-  function setAccent(hex){ state.settings.accentHex=hex; applyTheme(); save(); render(); }
-  function setBg(key){ state.settings.bgKey=key; applyTheme(); save(); render(); }
-  function setCustomBg(hex){ state.settings.customBgHex=hex; state.settings.bgKey='custom'; applyTheme(); save(); render(); }
+  function setAccent(hex){ state.settings.accentHex=hex; applyTheme(); save(); pushToNative(); render(); }
+  function setBg(key){ state.settings.bgKey=key; applyTheme(); save(); pushToNative(); render(); }
+  function setCustomBg(hex){ state.settings.customBgHex=hex; state.settings.bgKey='custom'; applyTheme(); save(); pushToNative(); render(); }
   function toggleBrightCards(){ state.settings.brightCards=!state.settings.brightCards; save(); render(); }
-  function resetAll(){ if(!confirm('Удалить все привычки, категории, монеты и настройки?')) return; state=defaultState(); save(); applyTheme(); render(); }
+  function resetAll(){ if(!confirm('Удалить все привычки, категории, монеты и настройки?')) return; state=defaultState(); save(); pushToNative(); applyTheme(); render(); }
   function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   function renderRewardModal() {
@@ -453,31 +573,30 @@
   }
 
   window.addEventListener('popstate',()=>{
-    const am=document.getElementById('addModal');
-    if(am.classList.contains('open')){ closeAddModal(true); return; }
+    if(document.getElementById('addModal').classList.contains('open')){ closeAddModal(true); return; }
+    if(document.getElementById('reminderModal').classList.contains('open')){ closeReminderModal(true); return; }
     if(state.rewardQueue&&state.rewardQueue.length>0){ continueReward(); return; }
     if(state.currentTab!=='month'){ state.currentTab='month'; save(); render(); }
   });
   try{ history.replaceState({tab:'month'},''); }catch(e){}
 
-  // Синхронизация отметок, поставленных через виджет
-  function applyWidgetMarks() {
-    try {
-      const marks = localStorage.getItem('widget_marks');
-      if (!marks) return;
-      const list = JSON.parse(marks);
-      list.forEach(item => {
-        const h = state.habits.find(x => x.id === item.id);
-        if (h && !h.done[item.date]) { h.done[item.date] = true; }
-      });
-      localStorage.removeItem('widget_marks');
-      save();
-    } catch (e) {}
-  }
-
+  // При старте: подтянуть отметки из виджета и перепланировать уведомления
   reconcileFreezes();
   checkQuests();
-  applyWidgetMarks();
+  syncWidgetMarks();
+  pushToNative();
+  if (window.AndroidBridge && state.habits) {
+    state.habits.forEach(h => {
+      if (h.reminderTime) {
+        const [hh, mm] = h.reminderTime.split(':').map(Number);
+        window.AndroidBridge.scheduleHabitReminder(h.id, h.name, hh, mm);
+      }
+    });
+    if (state.globalReminder.enabled) {
+      const [hh, mm] = (state.globalReminder.time || '09:00').split(':').map(Number);
+      window.AndroidBridge.scheduleGlobalReminder(hh, mm);
+    }
+  }
   render();
 </script>
 </body>
