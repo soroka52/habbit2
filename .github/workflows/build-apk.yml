@@ -74,4 +74,135 @@ jobs:
           draw.line([pts[0], pts[1]], fill=(255, 255, 255, 255), width=52, joint="curve")
           draw.line([pts[1], pts[2]], fill=(255, 255, 255, 255), width=52, joint="curve")
           draw.ellipse((146, 256, 166, 276), fill=(255, 255, 255, 255))
-          draw.ellipse((214, 324, 236, 346), fill
+          draw.ellipse((214, 324, 236, 346), fill=(255, 255, 255, 255))
+          draw.ellipse((354, 169, 376, 191), fill=(255, 255, 255, 255))
+
+          # Яркая искра вверху справа
+          cx, cy, r = 390, 125, 32
+          draw.polygon([(cx, cy - r), (cx + 9, cy - 9), (cx + r, cy), (cx + 9, cy + 9),
+                        (cx, cy + r), (cx - 9, cy + 9), (cx - r, cy), (cx - 9, cy - 9)],
+                       fill=(255, 241, 118, 255))
+
+          img.save("android/app/src/main/res/drawable/ic_launcher.png")
+          PY
+
+          cp android_native/HabitWidgetProvider.java android/app/src/main/java/io/github/soroka52/habbitlocal/
+          cp android_native/WidgetConfigActivity.java android/app/src/main/java/io/github/soroka52/habbitlocal/
+          cp android_native/NotificationScheduler.java android/app/src/main/java/io/github/soroka52/habbitlocal/
+          cp android_native/ReminderReceiver.java android/app/src/main/java/io/github/soroka52/habbitlocal/
+          cp android_native/BootReceiver.java android/app/src/main/java/io/github/soroka52/habbitlocal/
+          cp android_native/WebAppInterface.java android/app/src/main/java/io/github/soroka52/habbitlocal/
+          cp android_native/widget_habit.xml android/app/src/main/res/layout/
+          cp android_native/widget_info.xml android/app/src/main/res/xml/
+          cp android_native/widget_fill.xml android/app/src/main/res/drawable/
+          cp android_native/widget_border.xml android/app/src/main/res/drawable/
+
+          cat << 'EOF' > android/settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "HabitApp"
+          include ':app'
+          EOF
+
+          cat << 'EOF' > android/build.gradle
+          plugins {
+              id 'com.android.application' version '8.5.0' apply false
+          }
+          EOF
+
+          cat << 'EOF' > android/gradle.properties
+          org.gradle.jvmargs=-Xmx2048m
+          android.useAndroidX=true
+          EOF
+
+          cat << 'EOF' > android/app/build.gradle
+          plugins {
+              id 'com.android.application'
+          }
+          android {
+              namespace 'io.github.soroka52.habbitlocal'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "io.github.soroka52.habbitlocal"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 2
+                  versionName "2.0"
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          dependencies {
+              implementation 'androidx.core:core:1.12.0'
+          }
+          EOF
+
+          cat << 'EOF' > android/app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+              <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+              <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+              <uses-permission android:name="android.permission.VIBRATE" />
+              <application
+                  android:label="Привычки"
+                  android:icon="@drawable/ic_launcher"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:windowSoftInputMode="adjustResize"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+                  <activity
+                      android:name=".WidgetConfigActivity"
+                      android:exported="true"
+                      android:theme="@android:style/Theme.DeviceDefault.Dialog">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+                      </intent-filter>
+                  </activity>
+                  <receiver android:name=".HabitWidgetProvider" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                          <action android:name="io.github.soroka52.habbitlocal.ACTION_WIDGET_TAP" />
+                      </intent-filter>
+                      <meta-data android:name="android.appwidget.provider"
+                          android:resource="@xml/widget_info" />
+                  </receiver>
+                  <receiver android:name=".ReminderReceiver" android:exported="false" />
+                  <receiver android:name=".BootReceiver" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.BOOT_COMPLETED" />
+                      </intent-filter>
+                  </receiver>
+              </application>
+          </manifest>
+          EOF
+
+          cd android
+          gradle assembleDebug --no-daemon
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: habbit-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
