@@ -20,11 +20,11 @@ public class WebAppInterface {
     }
 
     @JavascriptInterface
-    public String consumeWidgetMarks() {
+    public String consumeWidgetActions() {
         SharedPreferences prefs = context.getSharedPreferences("habit_widget", Context.MODE_PRIVATE);
-        String marks = prefs.getString("widget_marks", "{}");
-        prefs.edit().putString("widget_marks", "{}").apply();
-        return marks;
+        String actions = prefs.getString("widget_actions", "{}");
+        prefs.edit().putString("widget_actions", "{}").apply();
+        return actions;
     }
 
     @JavascriptInterface
