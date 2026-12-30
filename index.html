@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Трекер привычек</title>
   <link rel="manifest" href="./manifest.json">
   <style>
@@ -71,6 +71,13 @@
   }
   .reset:hover { border-color: #f87171; color: #f87171; }
 </style>
+  html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+}
 </head>
 <body>
 <div class="container">
