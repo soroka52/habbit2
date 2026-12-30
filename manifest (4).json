@@ -1,0 +1,12 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "traking habbit",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "hab",
+  "start_url": "/https://soroka52.github.io/habbit/",
+  "theme_color": "#ffffff",
+  "lang": "ru"
+}
