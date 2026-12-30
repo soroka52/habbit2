@@ -188,7 +188,7 @@ public class HabitWidgetProvider extends AppWidgetProvider {
         manager.updateAppWidget(appWidgetId, views);
     }
 
-    private String todayStr() {
+    private static String todayStr() {
         return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
     }
 }
