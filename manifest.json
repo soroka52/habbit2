@@ -1,7 +1,7 @@
 {
   "name": "Привычки",
   "short_name": "Привычки",
-  "start_url": "./index.html",
+ "start_url": "https://soroka52.github.io/habbit2/"
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#1e1e2e",
