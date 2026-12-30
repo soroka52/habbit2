@@ -6,14 +6,14 @@
 <title>Трекер привычек</title>
 <style>
   :root {
-    --accent: #22c55e;
-    --accent-rgb: 34, 197, 94;
+    --accent: #3b82f6;
+    --accent-rgb: 59, 130, 246;
     --bg: #050505;
     --card-bg: #111111;
     --card-border: rgba(255, 255, 255, 0.08);
     --text: #ffffff;
     --text-dim: #8e8e93;
-    --nav-bg: rgba(24, 24, 26, 0.92);
+    --nav-bg: rgba(24, 24, 26, 0.94);
   }
 
   * {
@@ -36,20 +36,20 @@
   }
 
   body {
-    padding: 18px 14px 104px 14px;
+    padding: 18px 14px 108px 14px;
     min-height: 100vh;
   }
 
-  /* Шапка */
   .top-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 14px;
+    gap: 8px;
   }
 
   .page-title {
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.5px;
   }
@@ -57,7 +57,7 @@
   .header-right {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
 
   .coin-pill {
@@ -65,12 +65,12 @@
     border: 1px solid rgba(255,255,255,0.1);
     color: #fff;
     border-radius: 999px;
-    padding: 8px 14px;
-    font-size: 14px;
+    padding: 8px 12px;
+    font-size: 13px;
     font-weight: 600;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     cursor: pointer;
   }
 
@@ -79,32 +79,31 @@
   }
 
   .add-circle-btn {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
     background: #1a1a1c;
     border: 1px solid rgba(255,255,255,0.1);
     color: var(--accent);
-    font-size: 28px;
-    font-weight: 400;
+    font-size: 26px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: transform 0.15s;
+    flex-shrink: 0;
   }
 
   .add-circle-btn:active {
     transform: scale(0.92);
   }
 
-  /* Категории */
   .categories-bar {
     display: flex;
     gap: 8px;
     overflow-x: auto;
     padding-bottom: 12px;
     scrollbar-width: none;
+    align-items: center;
   }
   .categories-bar::-webkit-scrollbar { display: none; }
 
@@ -112,12 +111,13 @@
     background: #141416;
     border: 1px solid rgba(255,255,255,0.12);
     color: #d4d4d8;
-    padding: 8px 16px;
+    padding: 8px 15px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
+    flex-shrink: 0;
   }
 
   .cat-pill.active {
@@ -126,7 +126,12 @@
     color: var(--accent);
   }
 
-  /* Сетка привычек */
+  .cat-add-pill {
+    background: transparent;
+    border: 1px dashed rgba(255,255,255,0.25);
+    color: var(--text-dim);
+  }
+
   .habits-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -137,47 +142,48 @@
     background: var(--card-bg);
     border: 1px solid var(--card-border);
     border-radius: 26px;
-    padding: 14px 12px 16px 12px;
+    padding: 12px 10px 14px 10px;
     display: flex;
     flex-direction: column;
     position: relative;
-    overflow: hidden;
   }
 
   .habit-top {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 12px;
+    gap: 4px;
+    margin-bottom: 10px;
   }
 
   .habit-head-left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     min-width: 0;
+    flex: 1;
   }
 
   .habit-icon-circle {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 22px;
+    font-size: 20px;
     flex-shrink: 0;
-    background: rgba(var(--card-rgb), 0.22);
+    background: rgba(var(--card-rgb), 0.2);
     border: 2px solid rgba(var(--card-rgb), 0.65);
   }
 
   .habit-titles {
     min-width: 0;
+    flex: 1;
   }
 
   .habit-name {
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 700;
     color: #fff;
     white-space: nowrap;
@@ -186,35 +192,60 @@
   }
 
   .habit-month {
-    font-size: 11px;
+    font-size: 10px;
     color: var(--text-dim);
     margin-top: 2px;
+  }
+
+  .habit-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
   }
 
   .streak-badge {
     background: rgba(255,255,255,0.06);
     border-radius: 999px;
-    padding: 4px 7px;
-    font-size: 11px;
+    padding: 3px 6px;
+    font-size: 10px;
     font-weight: 600;
     color: #fff;
     display: flex;
     align-items: center;
-    gap: 3px;
-    flex-shrink: 0;
+    gap: 2px;
   }
 
-  /* Мини-календарь месяца */
+  .del-habit-btn {
+    background: rgba(255,255,255,0.06);
+    border: none;
+    color: #8e8e93;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .del-habit-btn:active {
+    background: rgba(239,68,68,0.25);
+    color: #ef4444;
+  }
+
   .mini-month {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 5px;
+    gap: 4px;
     margin-top: auto;
   }
 
   .day-cell {
     aspect-ratio: 1 / 1;
-    border-radius: 6px;
+    border-radius: 5px;
     background: rgba(var(--card-rgb), 0.14);
     display: flex;
     align-items: center;
@@ -223,12 +254,6 @@
     font-weight: 700;
     color: #fff;
     cursor: pointer;
-    position: relative;
-    transition: transform 0.1s;
-  }
-
-  .day-cell:active {
-    transform: scale(0.88);
   }
 
   .day-cell.future {
@@ -237,14 +262,10 @@
     pointer-events: none;
   }
 
-  .day-cell.missed {
-    background: rgba(var(--card-rgb), 0.18);
-  }
-
   .day-cell.done {
     background: rgb(var(--card-rgb));
     color: #000;
-    box-shadow: 0 0 8px rgba(var(--card-rgb), 0.45);
+    box-shadow: 0 0 6px rgba(var(--card-rgb), 0.45);
   }
 
   .day-cell.frozen {
@@ -257,25 +278,6 @@
     border: 1.5px solid #ffffff;
   }
 
-  .card-freeze-btn {
-    margin-top: 10px;
-    width: 100%;
-    background: rgba(56, 189, 248, 0.12);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #7dd3fc;
-    border-radius: 12px;
-    padding: 6px 8px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-    display: none;
-  }
-
-  .card-freeze-btn.visible {
-    display: block;
-  }
-
-  /* Нижняя навигация */
   .bottom-nav {
     position: fixed;
     left: 12px;
@@ -308,8 +310,8 @@
   }
 
   .nav-btn svg {
-    width: 22px;
-    height: 22px;
+    width: 21px;
+    height: 21px;
     stroke: currentColor;
     fill: none;
     stroke-width: 2;
@@ -319,7 +321,6 @@
     color: var(--accent);
   }
 
-  /* Остальные вкладки */
   .section-box {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -329,7 +330,7 @@
   }
 
   .section-title {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     margin-bottom: 12px;
     display: flex;
@@ -337,7 +338,6 @@
     justify-content: space-between;
   }
 
-  /* Неделя */
   .week-row {
     background: var(--card-bg);
     border: 1px solid var(--card-border);
@@ -356,7 +356,7 @@
   .week-days {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    gap: 5px;
   }
 
   .week-day-btn {
@@ -389,7 +389,6 @@
     border-color: #fff;
   }
 
-  /* Задания и магазин */
   .quest-item {
     display: flex;
     align-items: center;
@@ -408,7 +407,7 @@
   .quest-title {
     font-size: 14px;
     font-weight: 600;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .quest-desc {
@@ -416,21 +415,19 @@
     color: var(--text-dim);
   }
 
-  .quest-btn {
-    background: var(--accent);
-    color: #000;
-    border: none;
-    border-radius: 12px;
-    padding: 8px 12px;
+  .quest-status {
     font-size: 12px;
     font-weight: 700;
-    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: #27272a;
+    color: #71717a;
     white-space: nowrap;
   }
 
-  .quest-btn:disabled {
-    background: #27272a;
-    color: #71717a;
+  .quest-status.done {
+    background: rgba(var(--accent-rgb), 0.2);
+    color: var(--accent);
   }
 
   .shop-grid {
@@ -454,16 +451,27 @@
     margin: 8px 0 10px 0;
   }
 
-  /* Цвета в опциях */
+  .btn-accent {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
   .color-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 10px;
     margin-top: 10px;
+    align-items: center;
   }
 
   .color-swatch {
-    height: 44px;
+    height: 42px;
     border-radius: 14px;
     border: 2px solid transparent;
     cursor: pointer;
@@ -474,15 +482,44 @@
     transform: scale(1.05);
   }
 
+  .color-wheel-label {
+    height: 42px;
+    border-radius: 14px;
+    border: 2px dashed rgba(255,255,255,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
+  }
+
+  .color-wheel-label input {
+    opacity: 0;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+
   .theme-btn {
-    flex: 1;
-    padding: 10px;
+    padding: 10px 6px;
     border-radius: 12px;
     border: 1px solid rgba(255,255,255,0.12);
     background: #18181b;
     color: #fff;
-    font-size: 13px;
+    font-size: 12px;
     cursor: pointer;
+    text-align: center;
   }
 
   .theme-btn.active {
@@ -490,7 +527,7 @@
     color: var(--accent);
   }
 
-  /* Модалка */
+  /* Модалки */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -506,35 +543,64 @@
 
   .modal-sheet {
     width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
     background: #161618;
     border-radius: 28px 28px 0 0;
-    padding: 20px 16px 28px 16px;
+    padding: 18px 16px 28px 16px;
     border-top: 1px solid rgba(255,255,255,0.12);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #27272a;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
   .input-field {
     width: 100%;
-    padding: 14px;
+    padding: 13px;
     border-radius: 14px;
     border: 1px solid rgba(255,255,255,0.14);
     background: #0e0e10;
     color: #fff;
-    font-size: 16px;
+    font-size: 15px;
     outline: none;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+  }
+
+  .row-btns {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
   .emoji-row {
     display: flex;
     gap: 8px;
     overflow-x: auto;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
   }
 
   .emoji-choice {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 12px;
     background: #222226;
     border: 1px solid transparent;
@@ -563,32 +629,32 @@
     cursor: pointer;
   }
 
-  .toast {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-120px);
-    background: #222;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 600;
-    border: 1px solid rgba(255,255,255,0.15);
-    transition: transform 0.25s;
-    z-index: 200;
-    white-space: nowrap;
-  }
-
-  .toast.show {
-    transform: translateX(-50%) translateY(0);
+  .reward-modal-card {
+    width: 90%;
+    max-width: 360px;
+    margin: auto;
+    background: #161618;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 26px;
+    padding: 24px 20px;
+    text-align: center;
   }
 
   .empty-msg {
     text-align: center;
     color: var(--text-dim);
-    padding: 40px 10px;
+    padding: 50px 16px;
     font-size: 14px;
+  }
+
+  .cat-manage-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: #18181b;
+    border-radius: 12px;
+    margin-bottom: 8px;
   }
 </style>
 </head>
@@ -619,50 +685,67 @@
   </button>
 </div>
 
-<div class="modal-backdrop" id="addModal">
+<!-- Модалка создания привычки -->
+<div class="modal-backdrop" id="addModal" onclick="if(event.target===this) closeAddModal()">
   <div class="modal-sheet">
-    <h2 style="font-size:20px; margin-bottom:14px;">Новая привычка</h2>
-    <input class="input-field" id="newHabitName" placeholder="Название (например, Дневник)" maxlength="24">
-    <select class="input-field" id="newHabitCat">
-      <option value="Жизнь">Категория: Жизнь</option>
-      <option value="Спорт">Категория: Спорт</option>
-      <option value="Учеба">Категория: Учеба</option>
-    </select>
+    <div class="modal-header">
+      <h2 style="font-size:19px;">Новая привычка</h2>
+      <button class="modal-close" onclick="closeAddModal()">✕</button>
+    </div>
+
+    <input class="input-field" id="newHabitName" placeholder="Название привычки" maxlength="26">
+
+    <select class="input-field" id="newHabitCat"></select>
+
+    <div class="row-btns">
+      <input class="input-field" style="margin:0;flex:1;" id="newCatInline" placeholder="Новая категория...">
+      <button class="btn-accent" onclick="addCategoryFromModal()">+ Добавить</button>
+    </div>
+
     <div class="emoji-row" id="emojiRow"></div>
     <button class="btn-primary" onclick="createHabit()">Создать привычку</button>
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- Модалка награды за задание -->
+<div class="modal-backdrop" id="rewardModal">
+  <div class="reward-modal-card">
+    <div style="font-size:42px;margin-bottom:10px;">🎉</div>
+    <h2 style="font-size:20px;margin-bottom:8px;">Задание выполнено!</h2>
+    <p id="rewardModalTitle" style="font-size:15px;color:#d4d4d8;margin-bottom:10px;"></p>
+    <div id="rewardModalReward" style="font-size:18px;font-weight:700;color:#facc15;margin-bottom:20px;"></div>
+    <button class="btn-primary" onclick="continueReward()">Продолжить</button>
+  </div>
+</div>
 
 <script>
-  const STORAGE_KEY = 'habit_pro_v2';
+  const STORAGE_KEY = 'habit_pro_v3';
 
-  const PALETTE = [
-    { name: 'Изумруд', hex: '#22c55e', rgb: '34, 197, 94' },
-    { name: 'Неон', hex: '#8b5cf6', rgb: '139, 92, 246' },
-    { name: 'Океан', hex: '#3b82f6', rgb: '59, 130, 246' },
-    { name: 'Закат', hex: '#f97316', rgb: '249, 115, 22' },
-    { name: 'Роза', hex: '#ec4899', rgb: '236, 72, 153' },
-    { name: 'Бирюза', hex: '#06b6d4', rgb: '6, 182, 212' },
-    { name: 'Золото', hex: '#eab308', rgb: '234, 179, 8' },
-    { name: 'Пламя', hex: '#ef4444', rgb: '239, 68, 68' }
+  const PRESET_COLORS = [
+    '#22c55e', '#3b82f6', '#8b5cf6', '#f97316', '#ec4899',
+    '#06b6d4', '#eab308', '#ef4444', '#14b8a6', '#a855f7'
   ];
 
-  const EMOJIS = ['📔','💪','🏋️','🧘','📚','🚿','💧','🏃','🧠','🥗','😴','🎯'];
+  const EMOJIS = ['📔','💪','🏋️','🧘','📚','🚿','💧','🏃','🧠','🥗','😴','🎯','🚭','💻','🎨','🎸'];
 
-  const BACKGROUNDS = {
-    oled:   { bg: '#050505', card: '#111111', nav: 'rgba(24, 24, 26, 0.92)', label: 'OLED чёрный' },
-    slate:  { bg: '#0f1115', card: '#191c22', nav: 'rgba(25, 28, 34, 0.94)', label: 'Графит' },
-    night:  { bg: '#0c0e1a', card: '#15182b', nav: 'rgba(21, 24, 43, 0.94)', label: 'Полночь' }
-  };
+  const BACKGROUNDS = [
+    { key: 'oled',   bg: '#050505', card: '#111111', nav: 'rgba(24,24,26,0.94)', label: 'Чёрный' },
+    { key: 'slate',  bg: '#0f1115', card: '#191c22', nav: 'rgba(25,28,34,0.94)', label: 'Графит' },
+    { key: 'night',  bg: '#0c0e1a', card: '#15182b', nav: 'rgba(21,24,43,0.94)', label: 'Полночь' },
+    { key: 'deep',   bg: '#0a121c', card: '#132030', nav: 'rgba(19,32,48,0.94)', label: 'Океан' },
+    { key: 'forest', bg: '#09120f', card: '#12221c', nav: 'rgba(18,34,28,0.94)', label: 'Лес' },
+    { key: 'plum',   bg: '#130d1a', card: '#20162b', nav: 'rgba(32,22,43,0.94)', label: 'Слива' },
+    { key: 'warm',   bg: '#14110d', card: '#221d16', nav: 'rgba(34,29,22,0.94)', label: 'Тёплый' },
+    { key: 'wine',   bg: '#160d10', card: '#26151a', nav: 'rgba(38,21,26,0.94)', label: 'Бордо' }
+  ];
 
   const QUESTS = [
-    { id: 'create3', title: 'Создай 3 привычки', desc: 'Добавь 3 привычки в трекер', reward: 40 },
+    { id: 'create1', title: 'Первая привычка', desc: 'Создай свою первую привычку', reward: 30 },
+    { id: 'create3', title: 'Создай 3 привычки', desc: 'Добавь 3 привычки в трекер', reward: 50 },
     { id: 'streak3', title: 'Продержись 3 дня', desc: 'Серия 3 дня подряд по привычке', reward: 80 },
-    { id: 'streak7', title: 'Недельный марафон', desc: 'Серия 7 дней подряд', reward: 180 },
-    { id: 'day3',    title: 'Продуктивный день', desc: 'Отметь 3 привычки за сегодня', reward: 50 },
-    { id: 'total10', title: '10 побед', desc: 'Выполни 10 отметок всего', reward: 60 },
+    { id: 'streak7', title: 'Недельный марафон', desc: 'Серия 7 дней подряд', reward: 150 },
+    { id: 'day3',    title: 'Продуктивный день', desc: 'Отметь 3 привычки за сегодня', reward: 60 },
+    { id: 'total10', title: '10 побед', desc: 'Выполни 10 отметок всего', reward: 70 },
     { id: 'buy1',    title: 'Первая заморозка', desc: 'Купи заморозку в магазине', reward: 30 }
   ];
 
@@ -681,23 +764,29 @@
     return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
   }
 
+  function hexToRgb(hex) {
+    const clean = hex.replace('#', '');
+    const num = parseInt(clean, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `${r}, ${g}, ${b}`;
+  }
+
   function defaultState() {
     return {
-      habits: [
-        { id: 1, name: 'Дневник', cat: 'Жизнь', icon: '🤓', colorIdx: 0, done: {}, frozen: {} },
-        { id: 2, name: 'Стабилизация', cat: 'Спорт', icon: '💪', colorIdx: 5, done: {}, frozen: {} },
-        { id: 3, name: 'Турники', cat: 'Спорт', icon: '🏋️', colorIdx: 4, done: {}, frozen: {} },
-        { id: 4, name: 'Растяжка', cat: 'Спорт', icon: '🧘', colorIdx: 1, done: {}, frozen: {} },
-        { id: 5, name: 'Читать', cat: 'Учеба', icon: '📚', colorIdx: 7, done: {}, frozen: {} },
-        { id: 6, name: 'Холодный душ', cat: 'Жизнь', icon: '🚿', colorIdx: 2, done: {}, frozen: {} }
-      ],
-      coins: 50,
-      freezes: 1,
+      habits: [],
+      categories: [],
+      coins: 0,
+      freezes: 0,
       claimedQuests: {},
+      rewardQueue: [],
       boughtFreezeOnce: false,
+      lastReconcileDate: todayStr(),
       settings: {
-        accentIdx: 0,
+        accentHex: '#3b82f6',
         bgKey: 'oled',
+        customBgHex: '',
         brightCards: true
       },
       activeCategory: 'all',
@@ -719,22 +808,56 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }
 
-  function applyTheme() {
-    const p = PALETTE[state.settings.accentIdx] || PALETTE[0];
-    const bg = BACKGROUNDS[state.settings.bgKey] || BACKGROUNDS.oled;
-    document.documentElement.style.setProperty('--accent', p.hex);
-    document.documentElement.style.setProperty('--accent-rgb', p.rgb);
-    document.documentElement.style.setProperty('--bg', bg.bg);
-    document.documentElement.style.setProperty('--card-bg', bg.card);
-    document.documentElement.style.setProperty('--nav-bg', bg.nav);
+  // Автоматическая заморозка как в Duolingo
+  function reconcileFreezes() {
+    const today = todayStr();
+    const yesterday = addDays(today, -1);
+
+    state.habits.forEach(h => {
+      const start = h.createdAt || today;
+      if (start >= today) return;
+
+      let cur = start;
+      let chainActive = false;
+      while (cur <= yesterday) {
+        if (h.done[cur] || h.frozen[cur]) {
+          chainActive = true;
+        } else {
+          if (chainActive) {
+            if (state.freezes > 0) {
+              state.freezes--;
+              h.frozen[cur] = true;
+            } else {
+              chainActive = false;
+            }
+          }
+        }
+        cur = addDays(cur, 1);
+      }
+    });
+
+    state.lastReconcileDate = today;
+    save();
   }
 
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(window.__toastTimer);
-    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  function applyTheme() {
+    const accent = state.settings.accentHex || '#3b82f6';
+    const accentRgb = hexToRgb(accent);
+    let bgObj = BACKGROUNDS.find(b => b.key === state.settings.bgKey) || BACKGROUNDS[0];
+
+    if (state.settings.bgKey === 'custom' && state.settings.customBgHex) {
+      bgObj = {
+        bg: state.settings.customBgHex,
+        card: '#151517',
+        nav: 'rgba(24,24,26,0.94)'
+      };
+    }
+
+    document.documentElement.style.setProperty('--accent', accent);
+    document.documentElement.style.setProperty('--accent-rgb', accentRgb);
+    document.documentElement.style.setProperty('--bg', bgObj.bg);
+    document.documentElement.style.setProperty('--card-bg', bgObj.card);
+    document.documentElement.style.setProperty('--nav-bg', bgObj.nav);
   }
 
   function vibrate(ms = 12) {
@@ -773,6 +896,7 @@
   }
 
   function isQuestDone(q) {
+    if (q.id === 'create1') return state.habits.length >= 1;
     if (q.id === 'create3') return state.habits.length >= 3;
     if (q.id === 'streak3') return maxStreak() >= 3;
     if (q.id === 'streak7') return maxStreak() >= 7;
@@ -782,71 +906,66 @@
     return false;
   }
 
+  // Автоматическая выдача наград за задания
+  function checkQuests() {
+    let changed = false;
+    QUESTS.forEach(q => {
+      if (!state.claimedQuests[q.id] && isQuestDone(q)) {
+        state.claimedQuests[q.id] = true;
+        state.coins += q.reward;
+        state.rewardQueue.push(q.id);
+        changed = true;
+      }
+    });
+    if (changed) save();
+  }
+
   function toggleDone(habitId, dStr) {
     if (dStr > todayStr()) return;
     const h = state.habits.find(x => x.id === habitId);
     if (!h) return;
     if (h.frozen[dStr]) {
       delete h.frozen[dStr];
-      showToast('Заморозка снята');
     } else if (h.done[dStr]) {
       delete h.done[dStr];
     } else {
       h.done[dStr] = true;
     }
     vibrate();
+    checkQuests();
     save();
-    render();
-  }
-
-  function freezeYesterday(habitId) {
-    const h = state.habits.find(x => x.id === habitId);
-    if (!h) return;
-    const yesterday = addDays(todayStr(), -1);
-    if (h.done[yesterday] || h.frozen[yesterday]) {
-      showToast('Вчера и так отмечено');
-      return;
-    }
-    if (state.freezes <= 0) {
-      showToast('Нет заморозок! Купи в разделе Данные');
-      return;
-    }
-    state.freezes--;
-    h.frozen[yesterday] = true;
-    vibrate(20);
-    save();
-    showToast('❄️ Серия защищена заморозкой!');
     render();
   }
 
   function buyFreeze(count, price) {
     if (state.coins < price) {
-      showToast('Недостаточно монет 🪙');
+      alert('Недостаточно монет 🪙');
       return;
     }
     state.coins -= price;
     state.freezes += count;
     state.boughtFreezeOnce = true;
     vibrate(20);
+    checkQuests();
     save();
-    showToast(`Куплено ${count} ❄️ заморозка!`);
     render();
   }
 
-  function claimQuest(id) {
-    const q = QUESTS.find(x => x.id === id);
-    if (!q || state.claimedQuests[id] || !isQuestDone(q)) return;
-    state.claimedQuests[id] = true;
-    state.coins += q.reward;
-    vibrate(20);
-    save();
-    showToast(`+${q.reward} 🪙 за задание!`);
-    render();
+  function continueReward() {
+    if (state.rewardQueue.length > 0) {
+      state.rewardQueue.shift();
+      save();
+      render();
+    }
   }
 
-  function switchTab(tab) {
+  function switchTab(tab, pushHistory = true) {
+    if (state.currentTab === tab) return;
     state.currentTab = tab;
     save();
+    if (pushHistory) {
+      try { history.pushState({ tab }, ''); } catch (e) {}
+    }
     render();
   }
 
@@ -858,6 +977,12 @@
 
   let selectedEmoji = '📔';
 
+  function refreshCategorySelect() {
+    const sel = document.getElementById('newHabitCat');
+    sel.innerHTML = '<option value="">Без категории</option>' +
+      state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+  }
+
   function openAddModal() {
     selectedEmoji = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
     const row = document.getElementById('emojiRow');
@@ -865,7 +990,51 @@
       `<button class="emoji-choice ${e===selectedEmoji?'active':''}" onclick="pickEmoji('${e}')">${e}</button>`
     ).join('');
     document.getElementById('newHabitName').value = '';
+    document.getElementById('newCatInline').value = '';
+    refreshCategorySelect();
     document.getElementById('addModal').classList.add('open');
+    try { history.pushState({ modal: 'add' }, ''); } catch (e) {}
+  }
+
+  function closeAddModal(fromBack = false) {
+    document.getElementById('addModal').classList.remove('open');
+    if (!fromBack) {
+      try { history.back(); } catch (e) {}
+    }
+  }
+
+  function addCategoryFromModal() {
+    const inp = document.getElementById('newCatInline');
+    const name = inp.value.trim();
+    if (!name) return;
+    if (!state.categories.includes(name)) {
+      state.categories.push(name);
+      save();
+    }
+    inp.value = '';
+    refreshCategorySelect();
+    document.getElementById('newHabitCat').value = name;
+  }
+
+  function addCategoryPrompt() {
+    const name = prompt('Название новой категории:');
+    if (!name) return;
+    const clean = name.trim();
+    if (!clean) return;
+    if (!state.categories.includes(clean)) {
+      state.categories.push(clean);
+      save();
+      render();
+    }
+  }
+
+  function deleteCategory(name) {
+    if (!confirm(`Удалить категорию "${name}"?`)) return;
+    state.categories = state.categories.filter(c => c !== name);
+    state.habits.forEach(h => { if (h.cat === name) h.cat = ''; });
+    if (state.activeCategory === name) state.activeCategory = 'all';
+    save();
+    render();
   }
 
   function pickEmoji(e) {
@@ -875,36 +1044,35 @@
     });
   }
 
-  function closeAddModal() {
-    document.getElementById('addModal').classList.remove('open');
-  }
-
   function createHabit() {
     const name = document.getElementById('newHabitName').value.trim();
     const cat = document.getElementById('newHabitCat').value;
     if (!name) {
-      showToast('Введи название');
+      alert('Введи название привычки');
       return;
     }
-    const colorIdx = Math.floor(Math.random() * PALETTE.length);
+    const colorIdx = Math.floor(Math.random() * PRESET_COLORS.length);
     state.habits.push({
       id: Date.now(),
       name,
       cat,
       icon: selectedEmoji,
-      colorIdx,
+      colorHex: PRESET_COLORS[colorIdx],
+      createdAt: todayStr(),
       done: {},
       frozen: {}
     });
+    vibrate(15);
+    checkQuests();
     save();
     closeAddModal();
-    vibrate(15);
-    render();
   }
 
   function deleteHabit(id) {
-    if (!confirm('Удалить эту привычку?')) return;
-    state.habits = state.habits.filter(h => h.id !== id);
+    const h = state.habits.find(x => x.id === id);
+    if (!h) return;
+    if (!confirm(`Удалить привычку "${h.name}"?`)) return;
+    state.habits = state.habits.filter(x => x.id !== id);
     save();
     render();
   }
@@ -921,7 +1089,6 @@
       if (ds > today) cls += ' future';
       else if (habit.frozen[ds]) cls += ' frozen';
       else if (habit.done[ds]) cls += ' done';
-      else cls += ' missed';
       if (ds === today) cls += ' today';
       const symbol = habit.frozen[ds] ? '❄' : (habit.done[ds] ? '✓' : '');
       html += `<div class="${cls}" onclick="toggleDone(${habit.id}, '${ds}')">${symbol}</div>`;
@@ -934,12 +1101,10 @@
     const y = now.getFullYear();
     const m = now.getMonth();
     const monthLabel = `${MONTH_NAMES[m]} ${y}`;
-    const cats = ['all', 'Жизнь', 'Спорт', 'Учеба'];
+
     const filtered = state.activeCategory === 'all'
       ? state.habits
       : state.habits.filter(h => h.cat === state.activeCategory);
-
-    const yesterday = addDays(todayStr(), -1);
 
     return `
       <div class="top-header">
@@ -951,42 +1116,50 @@
       </div>
 
       <div class="categories-bar">
-        ${cats.map(c => `
-          <button class="cat-pill ${state.activeCategory === c ? 'active' : ''}" onclick="setCategory('${c}')">
-            ${c === 'all' ? 'Все' : c}
+        <button class="cat-pill ${state.activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">Все</button>
+        ${state.categories.map(c => `
+          <button class="cat-pill ${state.activeCategory === c ? 'active' : ''}" onclick="setCategory('${escapeHtml(c)}')">
+            ${escapeHtml(c)}
           </button>
         `).join('')}
+        <button class="cat-pill cat-add-pill" onclick="addCategoryPrompt()">+ Категория</button>
       </div>
 
-      <div class="habits-grid">
-        ${filtered.length === 0 ? '<div class="empty-msg" style="grid-column:1/-1">Нет привычек в этой категории</div>' : ''}
-        ${filtered.map(h => {
-          const p = PALETTE[h.colorIdx % PALETTE.length];
-          const streak = getStreak(h);
-          const missedYesterday = !h.done[yesterday] && !h.frozen[yesterday];
-          const showFreezeBtn = missedYesterday && state.freezes > 0;
-          return `
-            <div class="habit-card" style="--card-rgb: ${state.settings.brightCards ? p.rgb : '180, 180, 190'}">
-              <div class="habit-top">
-                <div class="habit-head-left">
-                  <div class="habit-icon-circle" style="--card-rgb: ${p.rgb}">${h.icon}</div>
-                  <div class="habit-titles" ondblclick="deleteHabit(${h.id})">
-                    <div class="habit-name">${escapeHtml(h.name)}</div>
-                    <div class="habit-month">${monthLabel}</div>
+      ${state.habits.length === 0 ? `
+        <div class="empty-msg">
+          <div style="font-size:40px;margin-bottom:12px;">🎯</div>
+          <div style="margin-bottom:16px;">Пока нет ни одной привычки.<br>Нажми «+» вверху, чтобы создать первую!</div>
+        </div>
+      ` : `
+        <div class="habits-grid">
+          ${filtered.length === 0 ? '<div class="empty-msg" style="grid-column:1/-1">В этой категории пока пусто</div>' : ''}
+          ${filtered.map(h => {
+            const color = h.colorHex || '#3b82f6';
+            const rgb = state.settings.brightCards ? hexToRgb(color) : '170, 170, 180';
+            const streak = getStreak(h);
+            return `
+              <div class="habit-card" style="--card-rgb: ${rgb}">
+                <div class="habit-top">
+                  <div class="habit-head-left">
+                    <div class="habit-icon-circle" style="--card-rgb: ${rgb}">${h.icon}</div>
+                    <div class="habit-titles">
+                      <div class="habit-name">${escapeHtml(h.name)}</div>
+                      <div class="habit-month">${monthLabel}</div>
+                    </div>
+                  </div>
+                  <div class="habit-actions">
+                    <div class="streak-badge">🔥 ${streak}</div>
+                    <button class="del-habit-btn" onclick="deleteHabit(${h.id})">✕</button>
                   </div>
                 </div>
-                <div class="streak-badge">🔥 ${streak}</div>
+                <div class="mini-month" style="--card-rgb: ${rgb}">
+                  ${renderMonthGrid(h, y, m)}
+                </div>
               </div>
-              <div class="mini-month" style="--card-rgb: ${state.settings.brightCards ? p.rgb : '160, 160, 175'}">
-                ${renderMonthGrid(h, y, m)}
-              </div>
-              <button class="card-freeze-btn ${showFreezeBtn ? 'visible' : ''}" onclick="freezeYesterday(${h.id})">
-                ❄️ Заморозить вчера (${state.freezes})
-              </button>
-            </div>
-          `;
-        }).join('')}
-      </div>
+            `;
+          }).join('')}
+        </div>
+      `}
     `;
   }
 
@@ -1006,18 +1179,21 @@
         <div class="page-title">Неделя</div>
         <button class="coin-pill" onclick="switchTab('data')">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</button>
       </div>
+      ${state.habits.length === 0 ? '<div class="empty-msg">Нет привычек. Добавь первую на вкладке «Месяц».</div>' : ''}
       ${state.habits.map(h => {
-        const p = PALETTE[h.colorIdx % PALETTE.length];
-        const yesterday = addDays(today, -1);
-        const missedYesterday = !h.done[yesterday] && !h.frozen[yesterday];
+        const color = h.colorHex || '#3b82f6';
+        const rgb = state.settings.brightCards ? hexToRgb(color) : '170, 170, 180';
         return `
-          <div class="week-row" style="--card-rgb: ${p.rgb}">
+          <div class="week-row" style="--card-rgb: ${rgb}">
             <div class="week-header">
               <div style="display:flex;align-items:center;gap:8px;">
                 <span style="font-size:20px;">${h.icon}</span>
                 <strong>${escapeHtml(h.name)}</strong>
               </div>
-              <div class="streak-badge">🔥 ${getStreak(h)}</div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <div class="streak-badge">🔥 ${getStreak(h)}</div>
+                <button class="del-habit-btn" onclick="deleteHabit(${h.id})">✕</button>
+              </div>
             </div>
             <div class="week-days">
               ${weekDays.map(w => {
@@ -1033,11 +1209,6 @@
                 `;
               }).join('')}
             </div>
-            ${(missedYesterday && state.freezes > 0) ? `
-              <button class="card-freeze-btn visible" style="margin-top:10px;" onclick="freezeYesterday(${h.id})">
-                ❄️ Защитить серию заморозкой (вчера пропущено)
-              </button>
-            ` : ''}
           </div>
         `;
       }).join('')}
@@ -1051,8 +1222,10 @@
         <div class="page-title">Год</div>
         <button class="coin-pill" onclick="switchTab('data')">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</button>
       </div>
+      ${state.habits.length === 0 ? '<div class="empty-msg">Пока нет привычек для статистики.</div>' : ''}
       ${state.habits.map(h => {
-        const p = PALETTE[h.colorIdx % PALETTE.length];
+        const color = h.colorHex || '#3b82f6';
+        const rgb = hexToRgb(color);
         let doneYear = 0, frozenYear = 0;
         for (let m = 0; m < 12; m++) {
           const dim = new Date(y, m + 1, 0).getDate();
@@ -1069,8 +1242,8 @@
               <span style="font-size:13px;color:var(--text-dim)">🔥 ${getStreak(h)}</span>
             </div>
             <div style="font-size:14px; color:#d4d4d8;">
-              Выполнено за ${y} год: <strong style="color:rgb(${p.rgb})">${doneYear} дн.</strong>
-              ${frozenYear ? ` · ❄️ ${frozenYear}` : ''}
+              Выполнено за ${y} год: <strong style="color:rgb(${rgb})">${doneYear} дн.</strong>
+              ${frozenYear ? ` · ❄️ ${frozenYear} заморожено` : ''}
             </div>
           </div>
         `;
@@ -1082,26 +1255,26 @@
     return `
       <div class="top-header">
         <div class="page-title">Данные</div>
-        <div class="coin-pill">🪙 <span>${state.coins}</span></div>
+        <div class="coin-pill">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</div>
       </div>
 
       <div class="section-box">
         <div class="section-title">🛒 Магазин заморозок</div>
         <p style="font-size:13px;color:var(--text-dim);margin-bottom:12px;">
-          Заморозка защищает твою серию 🔥, если ты пропустил день. В инвентаре сейчас: <strong>❄️ ${state.freezes}</strong>
+          Заморозка автоматически спасает серию 🔥, если ты пропустил день. Когда заморозки закончатся — серия сгорит.
         </p>
         <div class="shop-grid">
           <div class="shop-card">
-            <div style="font-size:28px;">❄️</div>
+            <div style="font-size:26px;">❄️</div>
             <div style="font-weight:700;margin-top:4px;">1 заморозка</div>
             <div class="shop-price">60 🪙</div>
-            <button class="quest-btn" style="width:100%;" onclick="buyFreeze(1, 60)">Купить</button>
+            <button class="btn-accent" style="width:100%;" onclick="buyFreeze(1, 60)">Купить</button>
           </div>
           <div class="shop-card">
-            <div style="font-size:28px;">❄️❄️❄️</div>
+            <div style="font-size:26px;">❄️❄️❄️</div>
             <div style="font-weight:700;margin-top:4px;">Набор 3 шт.</div>
             <div class="shop-price">150 🪙</div>
-            <button class="quest-btn" style="width:100%;" onclick="buyFreeze(3, 150)">Купить</button>
+            <button class="btn-accent" style="width:100%;" onclick="buyFreeze(3, 150)">Купить</button>
           </div>
         </div>
       </div>
@@ -1109,7 +1282,6 @@
       <div class="section-box">
         <div class="section-title">🏆 Задания за монеты</div>
         ${QUESTS.map(q => {
-          const done = isQuestDone(q);
           const claimed = !!state.claimedQuests[q.id];
           return `
             <div class="quest-item">
@@ -1117,9 +1289,9 @@
                 <div class="quest-title">${q.title}</div>
                 <div class="quest-desc">${q.desc} · награда +${q.reward} 🪙</div>
               </div>
-              <button class="quest-btn" ${(!done || claimed) ? 'disabled' : ''} onclick="claimQuest('${q.id}')">
-                ${claimed ? 'Получено' : (done ? 'Забрать' : 'В процессе')}
-              </button>
+              <div class="quest-status ${claimed ? 'done' : ''}">
+                ${claimed ? 'Выполнено' : 'В процессе'}
+              </div>
             </div>
           `;
         }).join('')}
@@ -1134,23 +1306,45 @@
       </div>
 
       <div class="section-box">
+        <div class="section-title">📂 Категории (подгруппы)</div>
+        <div class="row-btns">
+          <input class="input-field" style="margin:0;flex:1;" id="optNewCat" placeholder="Новая категория...">
+          <button class="btn-accent" onclick="addCategoryFromOptions()">+ Добавить</button>
+        </div>
+        ${state.categories.length === 0 ? '<p style="font-size:13px;color:var(--text-dim);">Категорий пока нет</p>' : ''}
+        ${state.categories.map(c => `
+          <div class="cat-manage-row">
+            <span>${escapeHtml(c)}</span>
+            <button class="del-habit-btn" onclick="deleteCategory('${escapeHtml(c)}')">✕</button>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="section-box">
         <div class="section-title">🎨 Цвет интерфейса</div>
         <div class="color-grid">
-          ${PALETTE.map((p, idx) => `
-            <div class="color-swatch ${state.settings.accentIdx === idx ? 'active' : ''}"
-                 style="background:${p.hex}" onclick="setAccent(${idx})"></div>
+          ${PRESET_COLORS.map(hex => `
+            <div class="color-swatch ${state.settings.accentHex.toLowerCase() === hex.toLowerCase() ? 'active' : ''}"
+                 style="background:${hex}" onclick="setAccent('${hex}')"></div>
           `).join('')}
+          <label class="color-wheel-label" title="Свой цвет">
+            <input type="color" value="${state.settings.accentHex}" oninput="setAccent(this.value)">
+          </label>
         </div>
       </div>
 
       <div class="section-box">
         <div class="section-title">🌌 Фон приложения</div>
-        <div style="display:flex;gap:8px;">
-          ${Object.entries(BACKGROUNDS).map(([key, val]) => `
-            <button class="theme-btn ${state.settings.bgKey === key ? 'active' : ''}" onclick="setBg('${key}')">
-              ${val.label}
+        <div class="theme-grid">
+          ${BACKGROUNDS.map(b => `
+            <button class="theme-btn ${state.settings.bgKey === b.key ? 'active' : ''}" onclick="setBg('${b.key}')">
+              ${b.label}
             </button>
           `).join('')}
+          <label class="theme-btn ${state.settings.bgKey === 'custom' ? 'active' : ''}" style="position:relative;overflow:hidden;">
+            Свой фон
+            <input type="color" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;" value="${state.settings.customBgHex || '#101018'}" oninput="setCustomBg(this.value)">
+          </label>
         </div>
       </div>
 
@@ -1162,19 +1356,27 @@
       </div>
 
       <div class="section-box">
-        <div class="section-title">🗑 Управление</div>
+        <div class="section-title">🗑 Управление данными</div>
         <button class="theme-btn" style="width:100%;border-color:#ef4444;color:#ef4444;" onclick="resetAll()">
           Сбросить все данные
         </button>
-        <p style="font-size:12px;color:var(--text-dim);margin-top:8px;">
-          Подсказка: двойной клик по названию привычки удаляет её.
-        </p>
       </div>
     `;
   }
 
-  function setAccent(idx) {
-    state.settings.accentIdx = idx;
+  function addCategoryFromOptions() {
+    const inp = document.getElementById('optNewCat');
+    const name = inp.value.trim();
+    if (!name) return;
+    if (!state.categories.includes(name)) {
+      state.categories.push(name);
+      save();
+      render();
+    }
+  }
+
+  function setAccent(hex) {
+    state.settings.accentHex = hex;
     applyTheme();
     save();
     render();
@@ -1187,6 +1389,14 @@
     render();
   }
 
+  function setCustomBg(hex) {
+    state.settings.customBgHex = hex;
+    state.settings.bgKey = 'custom';
+    applyTheme();
+    save();
+    render();
+  }
+
   function toggleBrightCards() {
     state.settings.brightCards = !state.settings.brightCards;
     save();
@@ -1194,7 +1404,7 @@
   }
 
   function resetAll() {
-    if (!confirm('Удалить все привычки, монеты и настройки?')) return;
+    if (!confirm('Удалить все привычки, категории, монеты и настройки?')) return;
     state = defaultState();
     save();
     applyTheme();
@@ -1202,9 +1412,24 @@
   }
 
   function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, c => ({
+    return String(s).replace(/[&<>"']/g, c => ({
       '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
     }[c]));
+  }
+
+  function renderRewardModal() {
+    const modal = document.getElementById('rewardModal');
+    if (state.rewardQueue && state.rewardQueue.length > 0) {
+      const qId = state.rewardQueue[0];
+      const q = QUESTS.find(x => x.id === qId);
+      if (q) {
+        document.getElementById('rewardModalTitle').textContent = q.title;
+        document.getElementById('rewardModalReward').textContent = `Твоя награда: +${q.reward} 🪙`;
+        modal.classList.add('open');
+        return;
+      }
+    }
+    modal.classList.remove('open');
   }
 
   function render() {
@@ -1220,8 +1445,34 @@
       const tabs = ['month','week','year','data','options'];
       btn.classList.toggle('active', tabs[idx] === state.currentTab);
     });
+
+    renderRewardModal();
   }
 
+  // Обработка системной кнопки «Назад» в Android WebView
+  window.addEventListener('popstate', () => {
+    const addModal = document.getElementById('addModal');
+    if (addModal.classList.contains('open')) {
+      closeAddModal(true);
+      return;
+    }
+    if (state.rewardQueue && state.rewardQueue.length > 0) {
+      continueReward();
+      return;
+    }
+    if (state.currentTab !== 'month') {
+      state.currentTab = 'month';
+      save();
+      render();
+    }
+  });
+
+  try {
+    history.replaceState({ tab: 'month' }, '');
+  } catch (e) {}
+
+  reconcileFreezes();
+  checkQuests();
   render();
 </script>
 </body>
