@@ -18,24 +18,20 @@
   h1 { text-align: center; margin-bottom: 8px; font-size: 28px; }
   .subtitle { text-align: center; color: #a0a0c0; margin-bottom: 24px; font-size: 14px; }
   .add-form {
-    display: flex; gap: 10px; margin-bottom: 24px;
-  }
-  .add-form input {
-    flex: 1; padding: 14px; border-radius: 12px; border: 1px solid #3d3b6e;
-    background: #1e1e2e; color: #fff; font-size: 16px; outline: none;
-  }
-  .add-form input:focus { border-color: #7c6cf0; }
-  .add-form button {
-    padding: 14px 24px; border-radius: 12px; border: none;
-    background: #7c6cf0; color: #fff; font-size: 16px; font-weight: 600;
-    cursor: pointer; transition: 0.2s;
-  }
-  .add-form button:hover { background: #6a5ae0; }
-  .habit {
-    background: #2a2942; border-radius: 16px; padding: 16px;
-    margin-bottom: 12px; display: flex; align-items: center; gap: 14px;
-    transition: 0.2s;
-  }
+  display: flex; gap: 10px; margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.add-form input {
+  flex: 1 1 180px; min-width: 0;
+  padding: 14px; border-radius: 12px; border: 1px solid #3d3b6e;
+  background: #1e1e2e; color: #fff; font-size: 16px; outline: none;
+}
+.add-form button {
+  flex: 0 0 auto;
+  padding: 14px 20px; border-radius: 12px; border: none;
+  background: #7c6cf0; color: #fff; font-size: 16px; font-weight: 600;
+  cursor: pointer; transition: 0.2s;
+}
   .habit.done { background: #2a4a3a; }
   .check {
     width: 44px; height: 44px; border-radius: 50%;
