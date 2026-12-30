@@ -15,647 +15,134 @@
     --text-dim: #8e8e93;
     --nav-bg: rgba(24, 24, 26, 0.94);
   }
-
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    width: 100%;
-    max-width: 100%;
-    overflow-x: hidden;
-    touch-action: manipulation;
-    -webkit-text-size-adjust: 100%;
-    background: var(--bg);
-    color: var(--text);
+    width: 100%; max-width: 100%; overflow-x: hidden; touch-action: manipulation;
+    -webkit-text-size-adjust: 100%; background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     user-select: none;
   }
-
-  body {
-    padding: 18px 14px 108px 14px;
-    min-height: 100vh;
-  }
-
-  .top-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    gap: 8px;
-  }
-
-  .page-title {
-    font-size: 32px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-  }
-
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
+  body { padding: 18px 14px 108px 14px; min-height: 100vh; }
+  .top-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 8px; }
+  .page-title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; }
+  .header-right { display: flex; align-items: center; gap: 8px; }
   .coin-pill {
-    background: #1a1a1c;
-    border: 1px solid rgba(255,255,255,0.1);
-    color: #fff;
-    border-radius: 999px;
-    padding: 8px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    cursor: pointer;
+    background: #1a1a1c; border: 1px solid rgba(255,255,255,0.1); color: #fff;
+    border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 600;
+    display: flex; align-items: center; gap: 5px; cursor: pointer;
   }
-
-  .coin-pill span {
-    color: #facc15;
-  }
-
+  .coin-pill span { color: #facc15; }
   .add-circle-btn {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: #1a1a1c;
-    border: 1px solid rgba(255,255,255,0.1);
-    color: var(--accent);
-    font-size: 26px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
+    width: 46px; height: 46px; border-radius: 50%; background: #1a1a1c;
+    border: 1px solid rgba(255,255,255,0.1); color: var(--accent);
+    font-size: 26px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; flex-shrink: 0;
   }
-
-  .add-circle-btn:active {
-    transform: scale(0.92);
-  }
-
-  .categories-bar {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 12px;
-    scrollbar-width: none;
-    align-items: center;
-  }
+  .categories-bar { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: none; align-items: center; }
   .categories-bar::-webkit-scrollbar { display: none; }
-
   .cat-pill {
-    background: #141416;
-    border: 1px solid rgba(255,255,255,0.12);
-    color: #d4d4d8;
-    padding: 8px 15px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 500;
-    white-space: nowrap;
-    cursor: pointer;
-    flex-shrink: 0;
+    background: #141416; border: 1px solid rgba(255,255,255,0.12); color: #d4d4d8;
+    padding: 8px 15px; border-radius: 999px; font-size: 14px; font-weight: 500;
+    white-space: nowrap; cursor: pointer; flex-shrink: 0;
   }
-
-  .cat-pill.active {
-    background: rgba(var(--accent-rgb), 0.16);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  .cat-add-pill {
-    background: transparent;
-    border: 1px dashed rgba(255,255,255,0.25);
-    color: var(--text-dim);
-  }
-
-  .habits-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
+  .cat-pill.active { background: rgba(var(--accent-rgb), 0.16); border-color: var(--accent); color: var(--accent); }
+  .cat-add-pill { background: transparent; border: 1px dashed rgba(255,255,255,0.25); color: var(--text-dim); }
+  .habits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .habit-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 26px;
-    padding: 12px 10px 14px 10px;
-    display: flex;
-    flex-direction: column;
-    position: relative;
+    background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 26px;
+    padding: 12px 10px 14px 10px; display: flex; flex-direction: column; position: relative;
   }
-
-  .habit-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 4px;
-    margin-bottom: 10px;
-  }
-
-  .habit-head-left {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    min-width: 0;
-    flex: 1;
-  }
-
+  .habit-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; margin-bottom: 10px; }
+  .habit-head-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
   .habit-icon-circle {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    flex-shrink: 0;
-    background: rgba(var(--card-rgb), 0.2);
-    border: 2px solid rgba(var(--card-rgb), 0.65);
+    width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 20px; flex-shrink: 0;
+    background: rgba(var(--card-rgb), 0.2); border: 2px solid rgba(var(--card-rgb), 0.65);
   }
-
-  .habit-titles {
-    min-width: 0;
-    flex: 1;
-  }
-
-  .habit-name {
-    font-size: 13px;
-    font-weight: 700;
-    color: #fff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .habit-month {
-    font-size: 10px;
-    color: var(--text-dim);
-    margin-top: 2px;
-  }
-
-  .habit-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-
-  .streak-badge {
-    background: rgba(255,255,255,0.06);
-    border-radius: 999px;
-    padding: 3px 6px;
-    font-size: 10px;
-    font-weight: 600;
-    color: #fff;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-
+  .habit-titles { min-width: 0; flex: 1; }
+  .habit-name { font-size: 13px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .habit-month { font-size: 10px; color: var(--text-dim); margin-top: 2px; }
+  .habit-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .streak-badge { background: rgba(255,255,255,0.06); border-radius: 999px; padding: 3px 6px; font-size: 10px; font-weight: 600; color: #fff; display: flex; align-items: center; gap: 2px; }
   .del-habit-btn {
-    background: rgba(255,255,255,0.06);
-    border: none;
-    color: #8e8e93;
-    width: 20px;
-    height: 20px;
-    border-radius: 50%;
-    font-size: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+    background: rgba(255,255,255,0.06); border: none; color: #8e8e93; width: 20px; height: 20px;
+    border-radius: 50%; font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer;
   }
-
-  .del-habit-btn:active {
-    background: rgba(239,68,68,0.25);
-    color: #ef4444;
+  .del-habit-btn:active { background: rgba(239,68,68,0.25); color: #ef4444; }
+  .quick-check-btn {
+    position: absolute; bottom: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+    background: rgba(var(--card-rgb), 0.25); border: 1px solid rgba(var(--card-rgb), 0.6);
+    color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 5;
   }
-
-  .mini-month {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 4px;
-    margin-top: auto;
-  }
-
+  .quick-check-btn.done { background: rgb(var(--card-rgb)); color: #000; }
+  .mini-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: auto; }
   .day-cell {
-    aspect-ratio: 1 / 1;
-    border-radius: 5px;
-    background: rgba(var(--card-rgb), 0.14);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 9px;
-    font-weight: 700;
-    color: #fff;
-    cursor: pointer;
+    aspect-ratio: 1 / 1; border-radius: 5px; background: rgba(var(--card-rgb), 0.14);
+    display: flex; align-items: center; justify-content: center; font-size: 9px; font-weight: 700;
+    color: #fff; cursor: pointer;
   }
-
-  .day-cell.future {
-    background: rgba(255,255,255,0.03);
-    color: transparent;
-    pointer-events: none;
-  }
-
-  .day-cell.done {
-    background: rgb(var(--card-rgb));
-    color: #000;
-    box-shadow: 0 0 6px rgba(var(--card-rgb), 0.45);
-  }
-
-  .day-cell.frozen {
-    background: #1e3a5f;
-    border: 1px solid #38bdf8;
-    color: #7dd3fc;
-  }
-
-  .day-cell.today {
-    border: 1.5px solid #ffffff;
-  }
-
+  .day-cell.future { background: rgba(255,255,255,0.03); color: transparent; pointer-events: none; }
+  .day-cell.done { background: rgb(var(--card-rgb)); color: #000; box-shadow: 0 0 6px rgba(var(--card-rgb), 0.45); }
+  .day-cell.frozen { background: #1e3a5f; border: 1px solid #38bdf8; color: #7dd3fc; }
+  .day-cell.today { border: 1.5px solid #ffffff; }
   .bottom-nav {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    bottom: 14px;
-    background: var(--nav-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 34px;
-    padding: 8px 6px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    z-index: 50;
+    position: fixed; left: 12px; right: 12px; bottom: 14px; background: var(--nav-bg);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.09); border-radius: 34px; padding: 8px 6px;
+    display: grid; grid-template-columns: repeat(5, 1fr); z-index: 50;
   }
-
   .nav-btn {
-    background: transparent;
-    border: none;
-    color: #7c7c82;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 2px;
-    border-radius: 22px;
-    font-size: 10px;
-    font-weight: 500;
-    cursor: pointer;
+    background: transparent; border: none; color: #7c7c82; display: flex; flex-direction: column;
+    align-items: center; gap: 4px; padding: 6px 2px; border-radius: 22px; font-size: 10px; font-weight: 500; cursor: pointer;
   }
-
-  .nav-btn svg {
-    width: 21px;
-    height: 21px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-  }
-
-  .nav-btn.active {
-    color: var(--accent);
-  }
-
-  .section-box {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 22px;
-    padding: 16px;
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .week-row {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    padding: 14px;
-    margin-bottom: 10px;
-  }
-
-  .week-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }
-
-  .week-days {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 5px;
-  }
-
+  .nav-btn svg { width: 21px; height: 21px; stroke: currentColor; fill: none; stroke-width: 2; }
+  .nav-btn.active { color: var(--accent); }
+  .section-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; padding: 16px; margin-bottom: 12px; }
+  .section-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .week-row { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; padding: 14px; margin-bottom: 10px; }
+  .week-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .week-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
   .week-day-btn {
-    background: #1a1a1d;
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px;
-    padding: 8px 2px;
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    font-size: 11px;
-    cursor: pointer;
+    background: #1a1a1d; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 8px 2px;
+    color: #fff; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11px; cursor: pointer;
   }
-
-  .week-day-btn.done {
-    background: rgb(var(--card-rgb));
-    color: #000;
-    font-weight: 700;
-  }
-
-  .week-day-btn.frozen {
-    background: #1e3a5f;
-    border-color: #38bdf8;
-    color: #7dd3fc;
-  }
-
-  .week-day-btn.today {
-    border-color: #fff;
-  }
-
-  .quest-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px;
-    background: #18181b;
-    border-radius: 16px;
-    margin-bottom: 8px;
-  }
-
-  .quest-info {
-    flex: 1;
-  }
-
-  .quest-title {
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 2px;
-  }
-
-  .quest-desc {
-    font-size: 12px;
-    color: var(--text-dim);
-  }
-
-  .quest-status {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 6px 10px;
-    border-radius: 10px;
-    background: #27272a;
-    color: #71717a;
-    white-space: nowrap;
-  }
-
-  .quest-status.done {
-    background: rgba(var(--accent-rgb), 0.2);
-    color: var(--accent);
-  }
-
-  .shop-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .shop-card {
-    background: #18181b;
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 18px;
-    padding: 14px;
-    text-align: center;
-  }
-
-  .shop-price {
-    font-size: 13px;
-    color: #facc15;
-    font-weight: 700;
-    margin: 8px 0 10px 0;
-  }
-
-  .btn-accent {
-    background: var(--accent);
-    color: #000;
-    border: none;
-    border-radius: 12px;
-    padding: 9px 12px;
-    font-size: 13px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .color-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 10px;
-    margin-top: 10px;
-    align-items: center;
-  }
-
-  .color-swatch {
-    height: 42px;
-    border-radius: 14px;
-    border: 2px solid transparent;
-    cursor: pointer;
-  }
-
-  .color-swatch.active {
-    border-color: #fff;
-    transform: scale(1.05);
-  }
-
-  .color-wheel-label {
-    height: 42px;
-    border-radius: 14px;
-    border: 2px dashed rgba(255,255,255,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red);
-  }
-
-  .color-wheel-label input {
-    opacity: 0;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    cursor: pointer;
-  }
-
-  .theme-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 8px;
-  }
-
-  .theme-btn {
-    padding: 10px 6px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.12);
-    background: #18181b;
-    color: #fff;
-    font-size: 12px;
-    cursor: pointer;
-    text-align: center;
-  }
-
-  .theme-btn.active {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Модалки */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.75);
-    display: none;
-    align-items: flex-end;
-    z-index: 100;
-  }
-
-  .modal-backdrop.open {
-    display: flex;
-  }
-
-  .modal-sheet {
-    width: 100%;
-    max-height: 88vh;
-    overflow-y: auto;
-    background: #161618;
-    border-radius: 28px 28px 0 0;
-    padding: 18px 16px 28px 16px;
-    border-top: 1px solid rgba(255,255,255,0.12);
-  }
-
-  .modal-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-  }
-
-  .modal-close {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: #27272a;
-    border: none;
-    color: #fff;
-    font-size: 16px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .input-field {
-    width: 100%;
-    padding: 13px;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: #0e0e10;
-    color: #fff;
-    font-size: 15px;
-    outline: none;
-    margin-bottom: 10px;
-  }
-
-  .row-btns {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-
-  .emoji-row {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    margin-bottom: 12px;
-  }
-
-  .emoji-choice {
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    background: #222226;
-    border: 1px solid transparent;
-    font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    cursor: pointer;
-  }
-
-  .emoji-choice.active {
-    border-color: var(--accent);
-    background: rgba(var(--accent-rgb), 0.18);
-  }
-
-  .btn-primary {
-    width: 100%;
-    padding: 15px;
-    border-radius: 16px;
-    border: none;
-    background: var(--accent);
-    color: #000;
-    font-size: 16px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .reward-modal-card {
-    width: 90%;
-    max-width: 360px;
-    margin: auto;
-    background: #161618;
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 26px;
-    padding: 24px 20px;
-    text-align: center;
-  }
-
-  .empty-msg {
-    text-align: center;
-    color: var(--text-dim);
-    padding: 50px 16px;
-    font-size: 14px;
-  }
-
-  .cat-manage-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 12px;
-    background: #18181b;
-    border-radius: 12px;
-    margin-bottom: 8px;
-  }
+  .week-day-btn.done { background: rgb(var(--card-rgb)); color: #000; font-weight: 700; }
+  .week-day-btn.frozen { background: #1e3a5f; border-color: #38bdf8; color: #7dd3fc; }
+  .week-day-btn.today { border-color: #fff; }
+  .quest-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px; background: #18181b; border-radius: 16px; margin-bottom: 8px; }
+  .quest-info { flex: 1; }
+  .quest-title { font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+  .quest-desc { font-size: 12px; color: var(--text-dim); }
+  .quest-status { font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 10px; background: #27272a; color: #71717a; white-space: nowrap; }
+  .quest-status.done { background: rgba(var(--accent-rgb), 0.2); color: var(--accent); }
+  .shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .shop-card { background: #18181b; border: 1px solid rgba(56, 189, 248, 0.25); border-radius: 18px; padding: 14px; text-align: center; }
+  .shop-price { font-size: 13px; color: #facc15; font-weight: 700; margin: 8px 0 10px 0; }
+  .btn-accent { background: var(--accent); color: #000; border: none; border-radius: 12px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 10px; align-items: center; }
+  .color-swatch { height: 42px; border-radius: 14px; border: 2px solid transparent; cursor: pointer; }
+  .color-swatch.active { border-color: #fff; transform: scale(1.05); }
+  .color-wheel-label { height: 42px; border-radius: 14px; border: 2px dashed rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; cursor: pointer; background: conic-gradient(red, yellow, lime, aqua, blue, magenta, red); }
+  .color-wheel-label input { opacity: 0; position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .theme-btn { padding: 10px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); background: #18181b; color: #fff; font-size: 12px; cursor: pointer; text-align: center; }
+  .theme-btn.active { border-color: var(--accent); color: var(--accent); }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: flex-end; z-index: 100; }
+  .modal-backdrop.open { display: flex; }
+  .modal-sheet { width: 100%; max-height: 88vh; overflow-y: auto; background: #161618; border-radius: 28px 28px 0 0; padding: 18px 16px 28px 16px; border-top: 1px solid rgba(255,255,255,0.12); }
+  .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .modal-close { width: 34px; height: 34px; border-radius: 50%; background: #27272a; border: none; color: #fff; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .input-field { width: 100%; padding: 13px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14); background: #0e0e10; color: #fff; font-size: 15px; outline: none; margin-bottom: 10px; }
+  .row-btns { display: flex; gap: 8px; margin-bottom: 10px; }
+  .emoji-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-height: 160px; overflow-y: auto; margin-bottom: 12px; padding-right: 4px; }
+  .emoji-choice { width: 100%; aspect-ratio: 1; border-radius: 10px; background: #222226; border: 1px solid transparent; font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .emoji-choice.active { border-color: var(--accent); background: rgba(var(--accent-rgb), 0.18); }
+  .btn-primary { width: 100%; padding: 15px; border-radius: 16px; border: none; background: var(--accent); color: #000; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .reward-modal-card { width: 90%; max-width: 360px; margin: auto; background: #161618; border: 1px solid rgba(255,255,255,0.14); border-radius: 26px; padding: 24px 20px; text-align: center; }
+  .empty-msg { text-align: center; color: var(--text-dim); padding: 50px 16px; font-size: 14px; }
+  .cat-manage-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #18181b; border-radius: 12px; margin-bottom: 8px; }
+  .reminder-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 </style>
 </head>
 <body>
@@ -663,26 +150,11 @@
 <div id="app"></div>
 
 <div class="bottom-nav" id="bottomNav">
-  <button class="nav-btn active" onclick="switchTab('month')">
-    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-    Месяц
-  </button>
-  <button class="nav-btn" onclick="switchTab('week')">
-    <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
-    Неделя
-  </button>
-  <button class="nav-btn" onclick="switchTab('year')">
-    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>
-    Год
-  </button>
-  <button class="nav-btn" onclick="switchTab('data')">
-    <svg viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg>
-    Данные
-  </button>
-  <button class="nav-btn" onclick="switchTab('options')">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    Опции
-  </button>
+  <button class="nav-btn active" onclick="switchTab('month')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Месяц</button>
+  <button class="nav-btn" onclick="switchTab('week')"><svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>Неделя</button>
+  <button class="nav-btn" onclick="switchTab('year')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>Год</button>
+  <button class="nav-btn" onclick="switchTab('data')"><svg viewBox="0 0 24 24"><line x1="6" y1="20" x2="6" y2="12"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/></svg>Данные</button>
+  <button class="nav-btn" onclick="switchTab('options')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Опции</button>
 </div>
 
 <!-- Модалка создания привычки -->
@@ -692,22 +164,21 @@
       <h2 style="font-size:19px;">Новая привычка</h2>
       <button class="modal-close" onclick="closeAddModal()">✕</button>
     </div>
-
     <input class="input-field" id="newHabitName" placeholder="Название привычки" maxlength="26">
-
     <select class="input-field" id="newHabitCat"></select>
-
     <div class="row-btns">
       <input class="input-field" style="margin:0;flex:1;" id="newCatInline" placeholder="Новая категория...">
       <button class="btn-accent" onclick="addCategoryFromModal()">+ Добавить</button>
     </div>
-
-    <div class="emoji-row" id="emojiRow"></div>
+    <label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Напоминание в</label>
+    <input type="time" id="newHabitTime" class="input-field" style="margin-bottom:12px;">
+    <input class="input-field" id="emojiSearch" placeholder="Поиск эмодзи (например: спорт, сон)..." oninput="renderEmojiGrid()">
+    <div class="emoji-grid" id="emojiGrid"></div>
     <button class="btn-primary" onclick="createHabit()">Создать привычку</button>
   </div>
 </div>
 
-<!-- Модалка награды за задание -->
+<!-- Модалка награды -->
 <div class="modal-backdrop" id="rewardModal">
   <div class="reward-modal-card">
     <div style="font-size:42px;margin-bottom:10px;">🎉</div>
@@ -719,393 +190,136 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'habit_pro_v3';
-
-  const PRESET_COLORS = [
-    '#22c55e', '#3b82f6', '#8b5cf6', '#f97316', '#ec4899',
-    '#06b6d4', '#eab308', '#ef4444', '#14b8a6', '#a855f7'
-  ];
-
-  const EMOJIS = ['📔','💪','🏋️','🧘','📚','🚿','💧','🏃','🧠','🥗','😴','🎯','🚭','💻','🎨','🎸'];
-
+  const STORAGE_KEY = 'habit_pro_v4';
+  const PRESET_COLORS = ['#22c55e','#3b82f6','#8b5cf6','#f97316','#ec4899','#06b6d4','#eab308','#ef4444','#14b8a6','#a855f7'];
   const BACKGROUNDS = [
-    { key: 'oled',   bg: '#050505', card: '#111111', nav: 'rgba(24,24,26,0.94)', label: 'Чёрный' },
-    { key: 'slate',  bg: '#0f1115', card: '#191c22', nav: 'rgba(25,28,34,0.94)', label: 'Графит' },
-    { key: 'night',  bg: '#0c0e1a', card: '#15182b', nav: 'rgba(21,24,43,0.94)', label: 'Полночь' },
-    { key: 'deep',   bg: '#0a121c', card: '#132030', nav: 'rgba(19,32,48,0.94)', label: 'Океан' },
-    { key: 'forest', bg: '#09120f', card: '#12221c', nav: 'rgba(18,34,28,0.94)', label: 'Лес' },
-    { key: 'plum',   bg: '#130d1a', card: '#20162b', nav: 'rgba(32,22,43,0.94)', label: 'Слива' },
-    { key: 'warm',   bg: '#14110d', card: '#221d16', nav: 'rgba(34,29,22,0.94)', label: 'Тёплый' },
-    { key: 'wine',   bg: '#160d10', card: '#26151a', nav: 'rgba(38,21,26,0.94)', label: 'Бордо' }
+    { key:'oled', bg:'#050505', card:'#111111', nav:'rgba(24,24,26,0.94)', label:'Чёрный' },
+    { key:'slate', bg:'#0f1115', card:'#191c22', nav:'rgba(25,28,34,0.94)', label:'Графит' },
+    { key:'night', bg:'#0c0e1a', card:'#15182b', nav:'rgba(21,24,43,0.94)', label:'Полночь' },
+    { key:'deep', bg:'#0a121c', card:'#132030', nav:'rgba(19,32,48,0.94)', label:'Океан' },
+    { key:'forest', bg:'#09120f', card:'#12221c', nav:'rgba(18,34,28,0.94)', label:'Лес' },
+    { key:'plum', bg:'#130d1a', card:'#20162b', nav:'rgba(32,22,43,0.94)', label:'Слива' },
+    { key:'warm', bg:'#14110d', card:'#221d16', nav:'rgba(34,29,22,0.94)', label:'Тёплый' },
+    { key:'wine', bg:'#160d10', card:'#26151a', nav:'rgba(38,21,26,0.94)', label:'Бордо' }
   ];
-
   const QUESTS = [
-    { id: 'create1', title: 'Первая привычка', desc: 'Создай свою первую привычку', reward: 30 },
-    { id: 'create3', title: 'Создай 3 привычки', desc: 'Добавь 3 привычки в трекер', reward: 50 },
-    { id: 'streak3', title: 'Продержись 3 дня', desc: 'Серия 3 дня подряд по привычке', reward: 80 },
-    { id: 'streak7', title: 'Недельный марафон', desc: 'Серия 7 дней подряд', reward: 150 },
-    { id: 'day3',    title: 'Продуктивный день', desc: 'Отметь 3 привычки за сегодня', reward: 60 },
-    { id: 'total10', title: '10 побед', desc: 'Выполни 10 отметок всего', reward: 70 },
-    { id: 'buy1',    title: 'Первая заморозка', desc: 'Купи заморозку в магазине', reward: 30 }
+    { id:'create1', title:'Первая привычка', desc:'Создай свою первую привычку', reward:30 },
+    { id:'create3', title:'Создай 3 привычки', desc:'Добавь 3 привычки в трекер', reward:50 },
+    { id:'streak3', title:'Продержись 3 дня', desc:'Серия 3 дня подряд по привычке', reward:80 },
+    { id:'streak7', title:'Недельный марафон', desc:'Серия 7 дней подряд', reward:150 },
+    { id:'day3', title:'Продуктивный день', desc:'Отметь 3 привычки за сегодня', reward:60 },
+    { id:'total10', title:'10 побед', desc:'Выполни 10 отметок всего', reward:70 },
+    { id:'buy1', title:'Первая заморозка', desc:'Купи заморозку в магазине', reward:30 }
   ];
 
-  function todayStr() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  }
+  // База эмодзи с русскими ключевыми словами
+  const EMOJI_DB = [
+    {e:'📔',k:'дневник запись книга'}, {e:'💪',k:'спорт сила мышцы'}, {e:'🏋️',k:'турник штанга зал'}, {e:'🧘',k:'растяжка йога медитация'},
+    {e:'📚',k:'читать книга учеба'}, {e:'🚿',k:'душ холодный вода'}, {e:'💧',k:'вода пить жажда'}, {e:'🏃',k:'бег кардио'}, {e:'🧠',k:'мозг ум развиваться'},
+    {e:'🥗',k:'еда салат здоровье'}, {e:'😴',k:'сон спать отдых'}, {e:'🎯',k:'цель фокус'}, {e:'🚭',k:'не курить вред'}, {e:'💻',k:'работа компьютер'},
+    {e:'🎨',k:'рисовать творчество'}, {e:'🎸',k:'гитара музыка'}, {e:'🌙',k:'ночь луна'}, {e:'☀️',k:'утро солнце'}, {e:'⏰',k:'будильник время'},
+    {e:'📝',k:'писать заметки'}, {e:'🧹',k:'уборка чистота'}, {e:'💰',k:'деньги финансы'}, {e:'🧘‍♂️',k:'медитация'}, {e:'🚶',k:'ходить прогулка'},
+    {e:'🚴',k:'велосипед'}, {e:'🏊',k:'плавать бассейн'}, {e:'🤸',k:'зарядка'}, {e:'🧗',k:'скалолазание'}, {e:'⚽',k:'футбол'}, {e:'🏀',k:'баскетбол'},
+    {e:'🎾',k:'теннис'}, {e:'🏐',k:'волейбол'}, {e:'🥊',k:'бокс'}, {e:'🧴',k:'уход кожа'}, {e:'🦷',k:'зубы чистка'}, {e:'💤',k:'сон'}, {e:'🌅',k:'рассвет'}, {e:'🌇',k:'закат'}
+  ];
 
-  function dateStr(y, m, day) {
-    return `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-  }
-
-  function addDays(str, delta) {
-    const [y, m, d] = str.split('-').map(Number);
-    const dt = new Date(y, m - 1, d + delta);
-    return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
-  }
-
-  function hexToRgb(hex) {
-    const clean = hex.replace('#', '');
-    const num = parseInt(clean, 16);
-    const r = (num >> 16) & 255;
-    const g = (num >> 8) & 255;
-    const b = num & 255;
-    return `${r}, ${g}, ${b}`;
-  }
+  function todayStr() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+  function dateStr(y,m,day) { return `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`; }
+  function addDays(str,delta) { const [y,m,d]=str.split('-').map(Number); const dt=new Date(y,m-1,d+delta); return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`; }
+  function hexToRgb(hex) { const c=hex.replace('#',''); const n=parseInt(c,16); return `${(n>>16)&255}, ${(n>>8)&255}, ${n&255}`; }
 
   function defaultState() {
     return {
-      habits: [],
-      categories: [],
-      coins: 0,
-      freezes: 0,
-      claimedQuests: {},
-      rewardQueue: [],
-      boughtFreezeOnce: false,
+      habits:[], categories:[], coins:0, freezes:0, claimedQuests:{}, rewardQueue:[], boughtFreezeOnce:false,
       lastReconcileDate: todayStr(),
-      settings: {
-        accentHex: '#3b82f6',
-        bgKey: 'oled',
-        customBgHex: '',
-        brightCards: true
-      },
-      activeCategory: 'all',
-      currentTab: 'month'
+      settings:{ accentHex:'#3b82f6', bgKey:'oled', customBgHex:'', brightCards:true },
+      activeCategory:'all', currentTab:'month',
+      globalReminder:{ enabled:true, time:'09:00' }
     };
   }
-
   let state = defaultState();
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      state = Object.assign(defaultState(), parsed);
-      state.settings = Object.assign(defaultState().settings, parsed.settings || {});
-    }
-  } catch (e) {}
+  try { const saved=localStorage.getItem(STORAGE_KEY); if(saved){ const p=JSON.parse(saved); state=Object.assign(defaultState(),p); state.settings=Object.assign(defaultState().settings,p.settings||{}); state.globalReminder=Object.assign(defaultState().globalReminder,p.globalReminder||{}); } } catch(e){}
+  function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-  function save() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  // Автоматическая заморозка как в Duolingo
   function reconcileFreezes() {
-    const today = todayStr();
-    const yesterday = addDays(today, -1);
-
-    state.habits.forEach(h => {
-      const start = h.createdAt || today;
-      if (start >= today) return;
-
-      let cur = start;
-      let chainActive = false;
-      while (cur <= yesterday) {
-        if (h.done[cur] || h.frozen[cur]) {
-          chainActive = true;
-        } else {
-          if (chainActive) {
-            if (state.freezes > 0) {
-              state.freezes--;
-              h.frozen[cur] = true;
-            } else {
-              chainActive = false;
-            }
-          }
-        }
-        cur = addDays(cur, 1);
+    const today=todayStr(), yesterday=addDays(today,-1);
+    state.habits.forEach(h=>{
+      const start=h.createdAt||today; if(start>=today) return;
+      let cur=start, chain=false;
+      while(cur<=yesterday){
+        if(h.done[cur]||h.frozen[cur]) chain=true;
+        else { if(chain){ if(state.freezes>0){ state.freezes--; h.frozen[cur]=true; } else chain=false; } }
+        cur=addDays(cur,1);
       }
     });
-
-    state.lastReconcileDate = today;
-    save();
+    state.lastReconcileDate=today; save();
   }
 
   function applyTheme() {
-    const accent = state.settings.accentHex || '#3b82f6';
-    const accentRgb = hexToRgb(accent);
-    let bgObj = BACKGROUNDS.find(b => b.key === state.settings.bgKey) || BACKGROUNDS[0];
-
-    if (state.settings.bgKey === 'custom' && state.settings.customBgHex) {
-      bgObj = {
-        bg: state.settings.customBgHex,
-        card: '#151517',
-        nav: 'rgba(24,24,26,0.94)'
-      };
-    }
-
-    document.documentElement.style.setProperty('--accent', accent);
-    document.documentElement.style.setProperty('--accent-rgb', accentRgb);
-    document.documentElement.style.setProperty('--bg', bgObj.bg);
-    document.documentElement.style.setProperty('--card-bg', bgObj.card);
-    document.documentElement.style.setProperty('--nav-bg', bgObj.nav);
+    const accent=state.settings.accentHex||'#3b82f6'; const rgb=hexToRgb(accent);
+    let bgObj=BACKGROUNDS.find(b=>b.key===state.settings.bgKey)||BACKGROUNDS[0];
+    if(state.settings.bgKey==='custom'&&state.settings.customBgHex){ bgObj={bg:state.settings.customBgHex,card:'#151517',nav:'rgba(24,24,26,0.94)'}; }
+    document.documentElement.style.setProperty('--accent',accent);
+    document.documentElement.style.setProperty('--accent-rgb',rgb);
+    document.documentElement.style.setProperty('--bg',bgObj.bg);
+    document.documentElement.style.setProperty('--card-bg',bgObj.card);
+    document.documentElement.style.setProperty('--nav-bg',bgObj.nav);
   }
-
-  function vibrate(ms = 12) {
-    if (navigator.vibrate) navigator.vibrate(ms);
-  }
-
-  function getStreak(habit) {
-    let count = 0;
-    let cur = todayStr();
-    const todayDone = !!habit.done[cur] || !!habit.frozen[cur];
-    if (!todayDone) {
-      cur = addDays(cur, -1);
-    }
-    while (true) {
-      if (habit.done[cur] || habit.frozen[cur]) {
-        count++;
-        cur = addDays(cur, -1);
-      } else {
-        break;
-      }
-    }
-    return count;
-  }
-
-  function totalCompletions() {
-    return state.habits.reduce((sum, h) => sum + Object.keys(h.done).filter(k => h.done[k]).length, 0);
-  }
-
-  function todayCompletions() {
-    const t = todayStr();
-    return state.habits.filter(h => h.done[t]).length;
-  }
-
-  function maxStreak() {
-    return state.habits.reduce((m, h) => Math.max(m, getStreak(h)), 0);
-  }
-
-  function isQuestDone(q) {
-    if (q.id === 'create1') return state.habits.length >= 1;
-    if (q.id === 'create3') return state.habits.length >= 3;
-    if (q.id === 'streak3') return maxStreak() >= 3;
-    if (q.id === 'streak7') return maxStreak() >= 7;
-    if (q.id === 'day3') return todayCompletions() >= 3;
-    if (q.id === 'total10') return totalCompletions() >= 10;
-    if (q.id === 'buy1') return state.boughtFreezeOnce;
-    return false;
-  }
-
-  // Автоматическая выдача наград за задания
-  function checkQuests() {
-    let changed = false;
-    QUESTS.forEach(q => {
-      if (!state.claimedQuests[q.id] && isQuestDone(q)) {
-        state.claimedQuests[q.id] = true;
-        state.coins += q.reward;
-        state.rewardQueue.push(q.id);
-        changed = true;
-      }
-    });
-    if (changed) save();
-  }
+  function vibrate(ms=12){ if(navigator.vibrate) navigator.vibrate(ms); }
+  function getStreak(h){ let count=0, cur=todayStr(); if(!(h.done[cur]||h.frozen[cur])) cur=addDays(cur,-1); while(h.done[cur]||h.frozen[cur]){ count++; cur=addDays(cur,-1); } return count; }
+  function totalCompletions(){ return state.habits.reduce((s,h)=>s+Object.keys(h.done).filter(k=>h.done[k]).length,0); }
+  function todayCompletions(){ const t=todayStr(); return state.habits.filter(h=>h.done[t]).length; }
+  function maxStreak(){ return state.habits.reduce((m,h)=>Math.max(m,getStreak(h)),0); }
+  function isQuestDone(q){ if(q.id==='create1') return state.habits.length>=1; if(q.id==='create3') return state.habits.length>=3; if(q.id==='streak3') return maxStreak()>=3; if(q.id==='streak7') return maxStreak()>=7; if(q.id==='day3') return todayCompletions()>=3; if(q.id==='total10') return totalCompletions()>=10; if(q.id==='buy1') return state.boughtFreezeOnce; return false; }
+  function checkQuests(){ let ch=false; QUESTS.forEach(q=>{ if(!state.claimedQuests[q.id]&&isQuestDone(q)){ state.claimedQuests[q.id]=true; state.coins+=q.reward; state.rewardQueue.push(q.id); ch=true; } }); if(ch) save(); }
 
   function toggleDone(habitId, dStr) {
-    if (dStr > todayStr()) return;
-    const h = state.habits.find(x => x.id === habitId);
-    if (!h) return;
-    if (h.frozen[dStr]) {
-      delete h.frozen[dStr];
-    } else if (h.done[dStr]) {
-      delete h.done[dStr];
-    } else {
-      h.done[dStr] = true;
-    }
-    vibrate();
-    checkQuests();
-    save();
-    render();
+    if(dStr>todayStr()) return; const h=state.habits.find(x=>x.id===habitId); if(!h) return;
+    if(h.frozen[dStr]) delete h.frozen[dStr]; else if(h.done[dStr]) delete h.done[dStr]; else h.done[dStr]=true;
+    vibrate(); checkQuests(); save(); render();
   }
+  function buyFreeze(count,price){ if(state.coins<price){ alert('Недостаточно монет 🪙'); return; } state.coins-=price; state.freezes+=count; state.boughtFreezeOnce=true; vibrate(20); checkQuests(); save(); render(); }
+  function continueReward(){ if(state.rewardQueue.length>0){ state.rewardQueue.shift(); save(); render(); } }
+  function switchTab(tab){ if(state.currentTab===tab) return; state.currentTab=tab; save(); try{history.pushState({tab},'');}catch(e){} render(); }
+  function setCategory(cat){ state.activeCategory=(state.activeCategory===cat&&cat!=='all')?'all':cat; save(); render(); }
 
-  function buyFreeze(count, price) {
-    if (state.coins < price) {
-      alert('Недостаточно монет 🪙');
-      return;
-    }
-    state.coins -= price;
-    state.freezes += count;
-    state.boughtFreezeOnce = true;
-    vibrate(20);
-    checkQuests();
-    save();
-    render();
-  }
-
-  function continueReward() {
-    if (state.rewardQueue.length > 0) {
-      state.rewardQueue.shift();
-      save();
-      render();
-    }
-  }
-
-  function switchTab(tab, pushHistory = true) {
-    if (state.currentTab === tab) return;
-    state.currentTab = tab;
-    save();
-    if (pushHistory) {
-      try { history.pushState({ tab }, ''); } catch (e) {}
-    }
-    render();
-  }
-
-  function setCategory(cat) {
-    state.activeCategory = (state.activeCategory === cat && cat !== 'all') ? 'all' : cat;
-    save();
-    render();
-  }
-
-  let selectedEmoji = '📔';
-
-  function refreshCategorySelect() {
-    const sel = document.getElementById('newHabitCat');
-    sel.innerHTML = '<option value="">Без категории</option>' +
-      state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-  }
-
-  function openAddModal() {
-    selectedEmoji = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
-    const row = document.getElementById('emojiRow');
-    row.innerHTML = EMOJIS.map(e =>
-      `<button class="emoji-choice ${e===selectedEmoji?'active':''}" onclick="pickEmoji('${e}')">${e}</button>`
+  let selectedEmoji='📔';
+  function renderEmojiGrid() {
+    const q=(document.getElementById('emojiSearch')?.value||'').toLowerCase().trim();
+    const filtered=q?EMOJI_DB.filter(x=>x.k.includes(q)):EMOJI_DB;
+    document.getElementById('emojiGrid').innerHTML=filtered.slice(0,60).map(x=>
+      `<button class="emoji-choice ${x.e===selectedEmoji?'active':''}" onclick="pickEmoji('${x.e}')">${x.e}</button>`
     ).join('');
-    document.getElementById('newHabitName').value = '';
-    document.getElementById('newCatInline').value = '';
-    refreshCategorySelect();
-    document.getElementById('addModal').classList.add('open');
-    try { history.pushState({ modal: 'add' }, ''); } catch (e) {}
   }
-
-  function closeAddModal(fromBack = false) {
-    document.getElementById('addModal').classList.remove('open');
-    if (!fromBack) {
-      try { history.back(); } catch (e) {}
-    }
-  }
-
-  function addCategoryFromModal() {
-    const inp = document.getElementById('newCatInline');
-    const name = inp.value.trim();
-    if (!name) return;
-    if (!state.categories.includes(name)) {
-      state.categories.push(name);
-      save();
-    }
-    inp.value = '';
-    refreshCategorySelect();
-    document.getElementById('newHabitCat').value = name;
-  }
-
-  function addCategoryPrompt() {
-    const name = prompt('Название новой категории:');
-    if (!name) return;
-    const clean = name.trim();
-    if (!clean) return;
-    if (!state.categories.includes(clean)) {
-      state.categories.push(clean);
-      save();
-      render();
-    }
-  }
-
-  function deleteCategory(name) {
-    if (!confirm(`Удалить категорию "${name}"?`)) return;
-    state.categories = state.categories.filter(c => c !== name);
-    state.habits.forEach(h => { if (h.cat === name) h.cat = ''; });
-    if (state.activeCategory === name) state.activeCategory = 'all';
-    save();
-    render();
-  }
-
-  function pickEmoji(e) {
-    selectedEmoji = e;
-    document.querySelectorAll('.emoji-choice').forEach(el => {
-      el.classList.toggle('active', el.textContent === e);
-    });
-  }
+  function pickEmoji(e){ selectedEmoji=e; renderEmojiGrid(); }
+  function refreshCategorySelect(){ const sel=document.getElementById('newHabitCat'); sel.innerHTML='<option value="">Без категории</option>'+state.categories.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); }
+  function openAddModal(){ selectedEmoji=EMOJI_DB[Math.floor(Math.random()*EMOJI_DB.length)].e; document.getElementById('newHabitName').value=''; document.getElementById('newCatInline').value=''; document.getElementById('newHabitTime').value=''; refreshCategorySelect(); renderEmojiGrid(); document.getElementById('addModal').classList.add('open'); try{history.pushState({modal:'add'},'');}catch(e){} }
+  function closeAddModal(fromBack=false){ document.getElementById('addModal').classList.remove('open'); if(!fromBack){ try{history.back();}catch(e){} } }
+  function addCategoryFromModal(){ const inp=document.getElementById('newCatInline'); const name=inp.value.trim(); if(!name) return; if(!state.categories.includes(name)){ state.categories.push(name); save(); } inp.value=''; refreshCategorySelect(); document.getElementById('newHabitCat').value=name; }
+  function addCategoryPrompt(){ const name=prompt('Название новой категории:'); if(!name) return; const clean=name.trim(); if(!clean) return; if(!state.categories.includes(clean)){ state.categories.push(clean); save(); render(); } }
+  function deleteCategory(name){ if(!confirm(`Удалить категорию "${name}"?`)) return; state.categories=state.categories.filter(c=>c!==name); state.habits.forEach(h=>{if(h.cat===name)h.cat='';}); if(state.activeCategory===name)state.activeCategory='all'; save(); render(); }
 
   function createHabit() {
-    const name = document.getElementById('newHabitName').value.trim();
-    const cat = document.getElementById('newHabitCat').value;
-    if (!name) {
-      alert('Введи название привычки');
-      return;
-    }
-    const colorIdx = Math.floor(Math.random() * PRESET_COLORS.length);
-    state.habits.push({
-      id: Date.now(),
-      name,
-      cat,
-      icon: selectedEmoji,
-      colorHex: PRESET_COLORS[colorIdx],
-      createdAt: todayStr(),
-      done: {},
-      frozen: {}
-    });
-    vibrate(15);
-    checkQuests();
-    save();
+    const name=document.getElementById('newHabitName').value.trim();
+    const cat=document.getElementById('newHabitCat').value;
+    const time=document.getElementById('newHabitTime').value;
+    if(!name){ alert('Введи название привычки'); return; }
+    const colorIdx=Math.floor(Math.random()*PRESET_COLORS.length);
+    const id=Date.now();
+    state.habits.push({ id, name, cat, icon:selectedEmoji, colorHex:PRESET_COLORS[colorIdx], createdAt:todayStr(), done:{}, frozen:{}, reminderTime:time||'' });
+    vibrate(15); checkQuests(); save();
+    if(time && window.AndroidBridge){ const [h,m]=time.split(':').map(Number); window.AndroidBridge.scheduleHabitReminder(id, name, h, m); }
     closeAddModal();
   }
+  function deleteHabit(id){ const h=state.habits.find(x=>x.id===id); if(!h) return; if(!confirm(`Удалить привычку "${h.name}"?`)) return; state.habits=state.habits.filter(x=>x.id!==id); if(window.AndroidBridge) window.AndroidBridge.cancelHabitReminder(id); save(); render(); }
 
-  function deleteHabit(id) {
-    const h = state.habits.find(x => x.id === id);
-    if (!h) return;
-    if (!confirm(`Удалить привычку "${h.name}"?`)) return;
-    state.habits = state.habits.filter(x => x.id !== id);
-    save();
-    render();
-  }
-
-  const MONTH_NAMES = ['янв.','фев.','мар.','апр.','мая','июн.','июл.','авг.','сен.','окт.','ноя.','дек.'];
-
-  function renderMonthGrid(habit, y, m) {
-    const daysInMonth = new Date(y, m + 1, 0).getDate();
-    const today = todayStr();
-    let html = '';
-    for (let d = 1; d <= daysInMonth; d++) {
-      const ds = dateStr(y, m, d);
-      let cls = 'day-cell';
-      if (ds > today) cls += ' future';
-      else if (habit.frozen[ds]) cls += ' frozen';
-      else if (habit.done[ds]) cls += ' done';
-      if (ds === today) cls += ' today';
-      const symbol = habit.frozen[ds] ? '❄' : (habit.done[ds] ? '✓' : '');
-      html += `<div class="${cls}" onclick="toggleDone(${habit.id}, '${ds}')">${symbol}</div>`;
-    }
-    return html;
-  }
+  const MONTH_NAMES=['янв.','фев.','мар.','апр.','мая','июн.','июл.','авг.','сен.','окт.','ноя.','дек.'];
+  function renderMonthGrid(h,y,m){ const dim=new Date(y,m+1,0).getDate(), today=todayStr(); let html=''; for(let d=1;d<=dim;d++){ const ds=dateStr(y,m,d); let cls='day-cell'; if(ds>today)cls+=' future'; else if(h.frozen[ds])cls+=' frozen'; else if(h.done[ds])cls+=' done'; if(ds===today)cls+=' today'; const sym=h.frozen[ds]?'❄':(h.done[ds]?'✓':''); html+=`<div class="${cls}" onclick="toggleDone(${h.id},'${ds}')">${sym}</div>`; } return html; }
 
   function renderMonthView() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = now.getMonth();
-    const monthLabel = `${MONTH_NAMES[m]} ${y}`;
-
-    const filtered = state.activeCategory === 'all'
-      ? state.habits
-      : state.habits.filter(h => h.cat === state.activeCategory);
-
+    const now=new Date(), y=now.getFullYear(), m=now.getMonth(), ml=`${MONTH_NAMES[m]} ${y}`;
+    const filtered=state.activeCategory==='all'?state.habits:state.habits.filter(h=>h.cat===state.activeCategory);
+    const today=todayStr();
     return `
       <div class="top-header">
         <div class="page-title">Месяц</div>
@@ -1114,29 +328,17 @@
           <button class="add-circle-btn" onclick="openAddModal()">+</button>
         </div>
       </div>
-
       <div class="categories-bar">
-        <button class="cat-pill ${state.activeCategory === 'all' ? 'active' : ''}" onclick="setCategory('all')">Все</button>
-        ${state.categories.map(c => `
-          <button class="cat-pill ${state.activeCategory === c ? 'active' : ''}" onclick="setCategory('${escapeHtml(c)}')">
-            ${escapeHtml(c)}
-          </button>
-        `).join('')}
+        <button class="cat-pill ${state.activeCategory==='all'?'active':''}" onclick="setCategory('all')">Все</button>
+        ${state.categories.map(c=>`<button class="cat-pill ${state.activeCategory===c?'active':''}" onclick="setCategory('${escapeHtml(c)}')">${escapeHtml(c)}</button>`).join('')}
         <button class="cat-pill cat-add-pill" onclick="addCategoryPrompt()">+ Категория</button>
       </div>
-
-      ${state.habits.length === 0 ? `
-        <div class="empty-msg">
-          <div style="font-size:40px;margin-bottom:12px;">🎯</div>
-          <div style="margin-bottom:16px;">Пока нет ни одной привычки.<br>Нажми «+» вверху, чтобы создать первую!</div>
-        </div>
-      ` : `
+      ${state.habits.length===0?`<div class="empty-msg"><div style="font-size:40px;margin-bottom:12px;">🎯</div>Пока нет привычек.<br>Нажми «+» вверху, чтобы создать первую!</div>`:`
         <div class="habits-grid">
-          ${filtered.length === 0 ? '<div class="empty-msg" style="grid-column:1/-1">В этой категории пока пусто</div>' : ''}
-          ${filtered.map(h => {
-            const color = h.colorHex || '#3b82f6';
-            const rgb = state.settings.brightCards ? hexToRgb(color) : '170, 170, 180';
-            const streak = getStreak(h);
+          ${filtered.length===0?'<div class="empty-msg" style="grid-column:1/-1">В этой категории пока пусто</div>':''}
+          ${filtered.map(h=>{
+            const color=h.colorHex||'#3b82f6'; const rgb=state.settings.brightCards?hexToRgb(color):'170,170,180';
+            const streak=getStreak(h); const doneToday=!!h.done[today];
             return `
               <div class="habit-card" style="--card-rgb: ${rgb}">
                 <div class="habit-top">
@@ -1144,7 +346,7 @@
                     <div class="habit-icon-circle" style="--card-rgb: ${rgb}">${h.icon}</div>
                     <div class="habit-titles">
                       <div class="habit-name">${escapeHtml(h.name)}</div>
-                      <div class="habit-month">${monthLabel}</div>
+                      <div class="habit-month">${ml}</div>
                     </div>
                   </div>
                   <div class="habit-actions">
@@ -1152,9 +354,8 @@
                     <button class="del-habit-btn" onclick="deleteHabit(${h.id})">✕</button>
                   </div>
                 </div>
-                <div class="mini-month" style="--card-rgb: ${rgb}">
-                  ${renderMonthGrid(h, y, m)}
-                </div>
+                <div class="mini-month" style="--card-rgb: ${rgb}">${renderMonthGrid(h,y,m)}</div>
+                <button class="quick-check-btn ${doneToday?'done':''}" onclick="toggleDone(${h.id},'${today}')">${doneToday?'✓':'+ '}</button>
               </div>
             `;
           }).join('')}
@@ -1164,51 +365,16 @@
   }
 
   function renderWeekView() {
-    const today = todayStr();
-    const weekDays = [];
-    for (let i = 6; i >= 0; i--) {
-      const ds = addDays(today, -i);
-      const [y,m,d] = ds.split('-').map(Number);
-      const dt = new Date(y, m-1, d);
-      const dayNames = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-      weekDays.push({ ds, label: dayNames[dt.getDay()], num: d });
-    }
-
+    const today=todayStr(), wd=[]; for(let i=6;i>=0;i--){ const ds=addDays(today,-i); const [y,m,d]=ds.split('-').map(Number); const dt=new Date(y,m-1,d); wd.push({ds,label:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'][dt.getDay()],num:d}); }
     return `
-      <div class="top-header">
-        <div class="page-title">Неделя</div>
-        <button class="coin-pill" onclick="switchTab('data')">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</button>
-      </div>
-      ${state.habits.length === 0 ? '<div class="empty-msg">Нет привычек. Добавь первую на вкладке «Месяц».</div>' : ''}
-      ${state.habits.map(h => {
-        const color = h.colorHex || '#3b82f6';
-        const rgb = state.settings.brightCards ? hexToRgb(color) : '170, 170, 180';
+      <div class="top-header"><div class="page-title">Неделя</div><button class="coin-pill" onclick="switchTab('data')">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</button></div>
+      ${state.habits.length===0?'<div class="empty-msg">Нет привычек. Добавь первую на вкладке «Месяц».</div>':''}
+      ${state.habits.map(h=>{
+        const color=h.colorHex||'#3b82f6'; const rgb=state.settings.brightCards?hexToRgb(color):'170,170,180';
         return `
           <div class="week-row" style="--card-rgb: ${rgb}">
-            <div class="week-header">
-              <div style="display:flex;align-items:center;gap:8px;">
-                <span style="font-size:20px;">${h.icon}</span>
-                <strong>${escapeHtml(h.name)}</strong>
-              </div>
-              <div style="display:flex;align-items:center;gap:6px;">
-                <div class="streak-badge">🔥 ${getStreak(h)}</div>
-                <button class="del-habit-btn" onclick="deleteHabit(${h.id})">✕</button>
-              </div>
-            </div>
-            <div class="week-days">
-              ${weekDays.map(w => {
-                let cls = 'week-day-btn';
-                if (h.frozen[w.ds]) cls += ' frozen';
-                else if (h.done[w.ds]) cls += ' done';
-                if (w.ds === today) cls += ' today';
-                return `
-                  <button class="${cls}" onclick="toggleDone(${h.id}, '${w.ds}')">
-                    <span>${w.label}</span>
-                    <span>${h.frozen[w.ds] ? '❄' : (h.done[w.ds] ? '✓' : w.num)}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
+            <div class="week-header"><div style="display:flex;align-items:center;gap:8px;"><span style="font-size:20px;">${h.icon}</span><strong>${escapeHtml(h.name)}</strong></div><div style="display:flex;align-items:center;gap:6px;"><div class="streak-badge">🔥 ${getStreak(h)}</div><button class="del-habit-btn" onclick="deleteHabit(${h.id})">✕</button></div></div>
+            <div class="week-days">${wd.map(w=>{ let cls='week-day-btn'; if(h.frozen[w.ds])cls+=' frozen'; else if(h.done[w.ds])cls+=' done'; if(w.ds===today)cls+=' today'; return `<button class="${cls}" onclick="toggleDone(${h.id},'${w.ds}')"><span>${w.label}</span><span>${h.frozen[w.ds]?'❄':(h.done[w.ds]?'✓':w.num)}</span></button>`; }).join('')}</div>
           </div>
         `;
       }).join('')}
@@ -1216,263 +382,102 @@
   }
 
   function renderYearView() {
-    const y = new Date().getFullYear();
+    const y=new Date().getFullYear();
     return `
-      <div class="top-header">
-        <div class="page-title">Год</div>
-        <button class="coin-pill" onclick="switchTab('data')">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</button>
-      </div>
-      ${state.habits.length === 0 ? '<div class="empty-msg">Пока нет привычек для статистики.</div>' : ''}
-      ${state.habits.map(h => {
-        const color = h.colorHex || '#3b82f6';
-        const rgb = hexToRgb(color);
-        let doneYear = 0, frozenYear = 0;
-        for (let m = 0; m < 12; m++) {
-          const dim = new Date(y, m + 1, 0).getDate();
-          for (let d = 1; d <= dim; d++) {
-            const ds = dateStr(y, m, d);
-            if (h.done[ds]) doneYear++;
-            if (h.frozen[ds]) frozenYear++;
-          }
-        }
-        return `
-          <div class="section-box">
-            <div class="section-title">
-              <span>${h.icon} ${escapeHtml(h.name)}</span>
-              <span style="font-size:13px;color:var(--text-dim)">🔥 ${getStreak(h)}</span>
-            </div>
-            <div style="font-size:14px; color:#d4d4d8;">
-              Выполнено за ${y} год: <strong style="color:rgb(${rgb})">${doneYear} дн.</strong>
-              ${frozenYear ? ` · ❄️ ${frozenYear} заморожено` : ''}
-            </div>
-          </div>
-        `;
+      <div class="top-header"><div class="page-title">Год</div><button class="coin-pill" onclick="switchTab('data')">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</button></div>
+      ${state.habits.length===0?'<div class="empty-msg">Пока нет привычек для статистики.</div>':''}
+      ${state.habits.map(h=>{
+        const color=h.colorHex||'#3b82f6'; const rgb=hexToRgb(color);
+        let doneY=0,frY=0; for(let m=0;m<12;m++){ const dim=new Date(y,m+1,0).getDate(); for(let d=1;d<=dim;d++){ const ds=dateStr(y,m,d); if(h.done[ds])doneY++; if(h.frozen[ds])frY++; } }
+        return `<div class="section-box"><div class="section-title"><span>${h.icon} ${escapeHtml(h.name)}</span><span style="font-size:13px;color:var(--text-dim)">🔥 ${getStreak(h)}</span></div><div style="font-size:14px;color:#d4d4d8;">Выполнено за ${y} год: <strong style="color:rgb(${rgb})">${doneY} дн.</strong>${frY?` · ❄️ ${frY} заморожено`:''}</div></div>`;
       }).join('')}
     `;
   }
 
   function renderDataView() {
     return `
-      <div class="top-header">
-        <div class="page-title">Данные</div>
-        <div class="coin-pill">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">🛒 Магазин заморозок</div>
-        <p style="font-size:13px;color:var(--text-dim);margin-bottom:12px;">
-          Заморозка автоматически спасает серию 🔥, если ты пропустил день. Когда заморозки закончатся — серия сгорит.
-        </p>
-        <div class="shop-grid">
-          <div class="shop-card">
-            <div style="font-size:26px;">❄️</div>
-            <div style="font-weight:700;margin-top:4px;">1 заморозка</div>
-            <div class="shop-price">60 🪙</div>
-            <button class="btn-accent" style="width:100%;" onclick="buyFreeze(1, 60)">Купить</button>
-          </div>
-          <div class="shop-card">
-            <div style="font-size:26px;">❄️❄️❄️</div>
-            <div style="font-weight:700;margin-top:4px;">Набор 3 шт.</div>
-            <div class="shop-price">150 🪙</div>
-            <button class="btn-accent" style="width:100%;" onclick="buyFreeze(3, 150)">Купить</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">🏆 Задания за монеты</div>
-        ${QUESTS.map(q => {
-          const claimed = !!state.claimedQuests[q.id];
-          return `
-            <div class="quest-item">
-              <div class="quest-info">
-                <div class="quest-title">${q.title}</div>
-                <div class="quest-desc">${q.desc} · награда +${q.reward} 🪙</div>
-              </div>
-              <div class="quest-status ${claimed ? 'done' : ''}">
-                ${claimed ? 'Выполнено' : 'В процессе'}
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
+      <div class="top-header"><div class="page-title">Данные</div><div class="coin-pill">🪙 <span>${state.coins}</span> · ❄️ ${state.freezes}</div></div>
+      <div class="section-box"><div class="section-title">🛒 Магазин заморозок</div><p style="font-size:13px;color:var(--text-dim);margin-bottom:12px;">Заморозка автоматически спасает серию 🔥, если ты пропустил день.</p><div class="shop-grid"><div class="shop-card"><div style="font-size:26px;">❄️</div><div style="font-weight:700;margin-top:4px;">1 заморозка</div><div class="shop-price">60 🪙</div><button class="btn-accent" style="width:100%;" onclick="buyFreeze(1,60)">Купить</button></div><div class="shop-card"><div style="font-size:26px;">❄️❄️❄️</div><div style="font-weight:700;margin-top:4px;">Набор 3 шт.</div><div class="shop-price">150 🪙</div><button class="btn-accent" style="width:100%;" onclick="buyFreeze(3,150)">Купить</button></div></div></div>
+      <div class="section-box"><div class="section-title">🏆 Задания за монеты</div>${QUESTS.map(q=>{ const cl=!!state.claimedQuests[q.id]; return `<div class="quest-item"><div class="quest-info"><div class="quest-title">${q.title}</div><div class="quest-desc">${q.desc} · награда +${q.reward} 🪙</div></div><div class="quest-status ${cl?'done':''}">${cl?'Выполнено':'В процессе'}</div></div>`; }).join('')}</div>
     `;
   }
 
   function renderOptionsView() {
     return `
-      <div class="top-header">
-        <div class="page-title">Опции</div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">📂 Категории (подгруппы)</div>
-        <div class="row-btns">
-          <input class="input-field" style="margin:0;flex:1;" id="optNewCat" placeholder="Новая категория...">
-          <button class="btn-accent" onclick="addCategoryFromOptions()">+ Добавить</button>
-        </div>
-        ${state.categories.length === 0 ? '<p style="font-size:13px;color:var(--text-dim);">Категорий пока нет</p>' : ''}
-        ${state.categories.map(c => `
-          <div class="cat-manage-row">
-            <span>${escapeHtml(c)}</span>
-            <button class="del-habit-btn" onclick="deleteCategory('${escapeHtml(c)}')">✕</button>
-          </div>
-        `).join('')}
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">🎨 Цвет интерфейса</div>
-        <div class="color-grid">
-          ${PRESET_COLORS.map(hex => `
-            <div class="color-swatch ${state.settings.accentHex.toLowerCase() === hex.toLowerCase() ? 'active' : ''}"
-                 style="background:${hex}" onclick="setAccent('${hex}')"></div>
-          `).join('')}
-          <label class="color-wheel-label" title="Свой цвет">
-            <input type="color" value="${state.settings.accentHex}" oninput="setAccent(this.value)">
-          </label>
-        </div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">🌌 Фон приложения</div>
-        <div class="theme-grid">
-          ${BACKGROUNDS.map(b => `
-            <button class="theme-btn ${state.settings.bgKey === b.key ? 'active' : ''}" onclick="setBg('${b.key}')">
-              ${b.label}
-            </button>
-          `).join('')}
-          <label class="theme-btn ${state.settings.bgKey === 'custom' ? 'active' : ''}" style="position:relative;overflow:hidden;">
-            Свой фон
-            <input type="color" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;" value="${state.settings.customBgHex || '#101018'}" oninput="setCustomBg(this.value)">
-          </label>
-        </div>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">✨ Яркие цвета карточек</div>
-        <button class="theme-btn ${state.settings.brightCards ? 'active' : ''}" style="width:100%;" onclick="toggleBrightCards()">
-          ${state.settings.brightCards ? 'Включены (разноцветные)' : 'Выключены (монохром)'}
-        </button>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title">🗑 Управление данными</div>
-        <button class="theme-btn" style="width:100%;border-color:#ef4444;color:#ef4444;" onclick="resetAll()">
-          Сбросить все данные
-        </button>
-      </div>
+      <div class="top-header"><div class="page-title">Опции</div></div>
+      <div class="section-box"><div class="section-title">🔔 Общие напоминания</div><div class="reminder-row"><span>Включить общие напоминания</span><input type="checkbox" id="globalReminderToggle" ${state.globalReminder.enabled?'checked':''} onchange="saveGlobalReminder()"></div><label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Время общего напоминания</label><input type="time" id="globalReminderTime" class="input-field" value="${state.globalReminder.time||'09:00'}" onchange="saveGlobalReminder()"></div>
+      <div class="section-box"><div class="section-title">📂 Категории</div><div class="row-btns"><input class="input-field" style="margin:0;flex:1;" id="optNewCat" placeholder="Новая категория..."><button class="btn-accent" onclick="addCategoryFromOptions()">+ Добавить</button></div>${state.categories.length===0?'<p style="font-size:13px;color:var(--text-dim);">Категорий пока нет</p>':''}${state.categories.map(c=>`<div class="cat-manage-row"><span>${escapeHtml(c)}</span><button class="del-habit-btn" onclick="deleteCategory('${escapeHtml(c)}')">✕</button></div>`).join('')}</div>
+      <div class="section-box"><div class="section-title">🎨 Цвет интерфейса</div><div class="color-grid">${PRESET_COLORS.map(hex=>`<div class="color-swatch ${state.settings.accentHex.toLowerCase()===hex.toLowerCase()?'active':''}" style="background:${hex}" onclick="setAccent('${hex}')"></div>`).join('')}<label class="color-wheel-label"><input type="color" value="${state.settings.accentHex}" oninput="setAccent(this.value)"></label></div></div>
+      <div class="section-box"><div class="section-title">🌌 Фон приложения</div><div class="theme-grid">${BACKGROUNDS.map(b=>`<button class="theme-btn ${state.settings.bgKey===b.key?'active':''}" onclick="setBg('${b.key}')">${b.label}</button>`).join('')}<label class="theme-btn ${state.settings.bgKey==='custom'?'active':''}" style="position:relative;overflow:hidden;">Свой фон<input type="color" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;" value="${state.settings.customBgHex||'#101018'}" oninput="setCustomBg(this.value)"></label></div></div>
+      <div class="section-box"><div class="section-title">✨ Яркие цвета карточек</div><button class="theme-btn ${state.settings.brightCards?'active':''}" style="width:100%;" onclick="toggleBrightCards()">${state.settings.brightCards?'Включены':'Выключены'}</button></div>
+      <div class="section-box"><div class="section-title">🗑 Управление</div><button class="theme-btn" style="width:100%;border-color:#ef4444;color:#ef4444;" onclick="resetAll()">Сбросить все данные</button></div>
     `;
   }
 
-  function addCategoryFromOptions() {
-    const inp = document.getElementById('optNewCat');
-    const name = inp.value.trim();
-    if (!name) return;
-    if (!state.categories.includes(name)) {
-      state.categories.push(name);
-      save();
-      render();
+  function saveGlobalReminder() {
+    const en=document.getElementById('globalReminderToggle').checked;
+    const tm=document.getElementById('globalReminderTime').value;
+    state.globalReminder={enabled:en, time:tm}; save();
+    if(window.AndroidBridge){
+      if(en){ const [h,m]=tm.split(':').map(Number); window.AndroidBridge.scheduleGlobalReminder(h,m); }
+      else { window.AndroidBridge.cancelHabitReminder(9999); }
     }
   }
-
-  function setAccent(hex) {
-    state.settings.accentHex = hex;
-    applyTheme();
-    save();
-    render();
-  }
-
-  function setBg(key) {
-    state.settings.bgKey = key;
-    applyTheme();
-    save();
-    render();
-  }
-
-  function setCustomBg(hex) {
-    state.settings.customBgHex = hex;
-    state.settings.bgKey = 'custom';
-    applyTheme();
-    save();
-    render();
-  }
-
-  function toggleBrightCards() {
-    state.settings.brightCards = !state.settings.brightCards;
-    save();
-    render();
-  }
-
-  function resetAll() {
-    if (!confirm('Удалить все привычки, категории, монеты и настройки?')) return;
-    state = defaultState();
-    save();
-    applyTheme();
-    render();
-  }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, c => ({
-      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-    }[c]));
-  }
+  function addCategoryFromOptions(){ const inp=document.getElementById('optNewCat'); const name=inp.value.trim(); if(!name) return; if(!state.categories.includes(name)){ state.categories.push(name); save(); render(); } }
+  function setAccent(hex){ state.settings.accentHex=hex; applyTheme(); save(); render(); }
+  function setBg(key){ state.settings.bgKey=key; applyTheme(); save(); render(); }
+  function setCustomBg(hex){ state.settings.customBgHex=hex; state.settings.bgKey='custom'; applyTheme(); save(); render(); }
+  function toggleBrightCards(){ state.settings.brightCards=!state.settings.brightCards; save(); render(); }
+  function resetAll(){ if(!confirm('Удалить все привычки, категории, монеты и настройки?')) return; state=defaultState(); save(); applyTheme(); render(); }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
   function renderRewardModal() {
-    const modal = document.getElementById('rewardModal');
-    if (state.rewardQueue && state.rewardQueue.length > 0) {
-      const qId = state.rewardQueue[0];
-      const q = QUESTS.find(x => x.id === qId);
-      if (q) {
-        document.getElementById('rewardModalTitle').textContent = q.title;
-        document.getElementById('rewardModalReward').textContent = `Твоя награда: +${q.reward} 🪙`;
-        modal.classList.add('open');
-        return;
-      }
+    const modal=document.getElementById('rewardModal');
+    if(state.rewardQueue&&state.rewardQueue.length>0){
+      const q=QUESTS.find(x=>x.id===state.rewardQueue[0]);
+      if(q){ document.getElementById('rewardModalTitle').textContent=q.title; document.getElementById('rewardModalReward').textContent=`Твоя награда: +${q.reward} 🪙`; modal.classList.add('open'); return; }
     }
     modal.classList.remove('open');
   }
 
   function render() {
     applyTheme();
-    const app = document.getElementById('app');
-    if (state.currentTab === 'month') app.innerHTML = renderMonthView();
-    else if (state.currentTab === 'week') app.innerHTML = renderWeekView();
-    else if (state.currentTab === 'year') app.innerHTML = renderYearView();
-    else if (state.currentTab === 'data') app.innerHTML = renderDataView();
-    else app.innerHTML = renderOptionsView();
-
-    document.querySelectorAll('.nav-btn').forEach((btn, idx) => {
-      const tabs = ['month','week','year','data','options'];
-      btn.classList.toggle('active', tabs[idx] === state.currentTab);
-    });
-
+    const app=document.getElementById('app');
+    if(state.currentTab==='month') app.innerHTML=renderMonthView();
+    else if(state.currentTab==='week') app.innerHTML=renderWeekView();
+    else if(state.currentTab==='year') app.innerHTML=renderYearView();
+    else if(state.currentTab==='data') app.innerHTML=renderDataView();
+    else app.innerHTML=renderOptionsView();
+    document.querySelectorAll('.nav-btn').forEach((btn,idx)=>{ btn.classList.toggle('active',['month','week','year','data','options'][idx]===state.currentTab); });
     renderRewardModal();
   }
 
-  // Обработка системной кнопки «Назад» в Android WebView
-  window.addEventListener('popstate', () => {
-    const addModal = document.getElementById('addModal');
-    if (addModal.classList.contains('open')) {
-      closeAddModal(true);
-      return;
-    }
-    if (state.rewardQueue && state.rewardQueue.length > 0) {
-      continueReward();
-      return;
-    }
-    if (state.currentTab !== 'month') {
-      state.currentTab = 'month';
-      save();
-      render();
-    }
+  window.addEventListener('popstate',()=>{
+    const am=document.getElementById('addModal');
+    if(am.classList.contains('open')){ closeAddModal(true); return; }
+    if(state.rewardQueue&&state.rewardQueue.length>0){ continueReward(); return; }
+    if(state.currentTab!=='month'){ state.currentTab='month'; save(); render(); }
   });
+  try{ history.replaceState({tab:'month'},''); }catch(e){}
 
-  try {
-    history.replaceState({ tab: 'month' }, '');
-  } catch (e) {}
+  // Синхронизация отметок, поставленных через виджет
+  function applyWidgetMarks() {
+    try {
+      const marks = localStorage.getItem('widget_marks');
+      if (!marks) return;
+      const list = JSON.parse(marks);
+      list.forEach(item => {
+        const h = state.habits.find(x => x.id === item.id);
+        if (h && !h.done[item.date]) { h.done[item.date] = true; }
+      });
+      localStorage.removeItem('widget_marks');
+      save();
+    } catch (e) {}
+  }
 
   reconcileFreezes();
   checkQuests();
+  applyWidgetMarks();
   render();
 </script>
 </body>
