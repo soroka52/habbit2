@@ -1,18 +1,19 @@
 {
-  "name": "Трекер привычек",
+  "name": "Привычки",
   "short_name": "Привычки",
   "start_url": "./index.html",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#1e1e2e",
   "theme_color": "#7c6cf0",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "launchericon-192x192.png",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icon-512.png",
+      "src": "launchericon-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
     }
