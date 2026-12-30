@@ -7,7 +7,11 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
 import android.widget.RemoteViews;
+import android.widget.Toast;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -23,8 +27,16 @@ public class HabitWidgetProvider extends AppWidgetProvider {
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
         for (int appWidgetId : appWidgetIds) {
-            updateWidget(context, appWidgetManager, appWidgetId);
+            updateSingleWidget(context, appWidgetManager, appWidgetId);
         }
+    }
+
+    @Override
+    public void onDeleted(Context context, int[] appWidgetIds) {
+        SharedPreferences cfg = context.getSharedPreferences("widget_config", Context.MODE_PRIVATE);
+        SharedPreferences.Editor ed = cfg.edit();
+        for (int id : appWidgetIds) ed.remove("habit_" + id);
+        ed.apply();
     }
 
     @Override
@@ -32,79 +44,137 @@ public class HabitWidgetProvider extends AppWidgetProvider {
         super.onReceive(context, intent);
         if (ACTION_WIDGET_TAP.equals(intent.getAction())) {
             int widgetId = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, -1);
-            markNextHabit(context, widgetId);
+            toggleHabitForWidget(context, widgetId);
             AppWidgetManager manager = AppWidgetManager.getInstance(context);
             ComponentName component = new ComponentName(context, HabitWidgetProvider.class);
             int[] ids = manager.getAppWidgetIds(component);
             for (int id : ids) {
-                updateWidget(context, manager, id);
+                updateSingleWidget(context, manager, id);
             }
         }
     }
 
-    private void markNextHabit(Context context, int widgetId) {
+    private void toggleHabitForWidget(Context context, int widgetId) {
+        if (widgetId == -1) return;
+        SharedPreferences cfg = context.getSharedPreferences("widget_config", Context.MODE_PRIVATE);
+        long habitId = cfg.getLong("habit_" + widgetId, -1);
+        if (habitId == -1) return;
+
         SharedPreferences prefs = context.getSharedPreferences("habit_widget", Context.MODE_PRIVATE);
         String json = prefs.getString("habits_json", "[]");
         String today = todayStr();
+
         try {
             JSONArray arr = new JSONArray(json);
-            if (arr.length() == 0) return;
-
-            // Выбираем первую невыполненную привычку сегодня
-            int targetIndex = -1;
             for (int i = 0; i < arr.length(); i++) {
-                JSONObject obj = arr.getJSONObject(i);
-                if (!obj.optBoolean("doneToday", false)) {
-                    targetIndex = i;
+                JSONObject h = arr.getJSONObject(i);
+                if (h.optLong("id", -1) == habitId) {
+                    JSONArray doneDates = h.optJSONArray("doneDates");
+                    if (doneDates == null) doneDates = new JSONArray();
+                    boolean wasDone = false;
+                    JSONArray next = new JSONArray();
+                    for (int j = 0; j < doneDates.length(); j++) {
+                        String d = doneDates.optString(j);
+                        if (d.equals(today)) {
+                            wasDone = true;
+                        } else {
+                            next.put(d);
+                        }
+                    }
+                    boolean nowDone = !wasDone;
+                    if (nowDone) next.put(today);
+                    h.put("doneDates", next);
+                    h.put("doneToday", nowDone);
+                    arr.put(i, h);
+
+                    prefs.edit().putString("habits_json", arr.toString()).apply();
+
+                    // Очередь действий для WebView
+                    String actionsRaw = prefs.getString("widget_actions", "{}");
+                    JSONObject actions = new JSONObject(actionsRaw);
+                    JSONObject act = new JSONObject();
+                    act.put("date", today);
+                    act.put("done", nowDone);
+                    actions.put(String.valueOf(habitId), act);
+                    prefs.edit().putString("widget_actions", actions.toString()).apply();
+
+                    String name = h.optString("name", "Привычка");
+                    Toast.makeText(context, nowDone ? "✓ Выполнено: " + name : "↺ Снята отметка: " + name, Toast.LENGTH_SHORT).show();
+
+                    try {
+                        Vibrator v = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
+                        if (v != null && v.hasVibrator()) {
+                            v.vibrate(VibrationEffect.createOneShot(35, VibrationEffect.DEFAULT_AMPLITUDE));
+                        }
+                    } catch (Exception e) {}
+
                     break;
                 }
             }
-            if (targetIndex == -1) targetIndex = 0;
-
-            JSONObject target = arr.getJSONObject(targetIndex);
-            long habitId = target.optLong("id", -1);
-            target.put("doneToday", true);
-            target.put("justMarked", true);
-            prefs.edit().putString("habits_json", arr.toString()).apply();
-
-            // Сохраняем отметку для WebView
-            String marksJson = prefs.getString("widget_marks", "{}");
-            JSONObject marks = new JSONObject(marksJson);
-            marks.put(String.valueOf(habitId), today);
-            prefs.edit().putString("widget_marks", marks.toString()).apply();
-
-        } catch (Exception e) {
-        }
+        } catch (Exception e) {}
     }
 
-    private void updateWidget(Context context, AppWidgetManager manager, int appWidgetId) {
-        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_habit);
+    public static void updateSingleWidget(Context context, AppWidgetManager manager, int appWidgetId) {
+        SharedPreferences cfg = context.getSharedPreferences("widget_config", Context.MODE_PRIVATE);
+        long habitId = cfg.getLong("habit_" + appWidgetId, -1);
+
         SharedPreferences prefs = context.getSharedPreferences("habit_widget", Context.MODE_PRIVATE);
         String json = prefs.getString("habits_json", "[]");
+        String today = todayStr();
 
         String emoji = "🎯";
-        boolean done = false;
+        String colorHex = "#3b82f6";
+        boolean doneToday = false;
+
         try {
             JSONArray arr = new JSONArray(json);
-            if (arr.length() > 0) {
-                int idx = 0;
-                for (int i = 0; i < arr.length(); i++) {
-                    if (!arr.getJSONObject(i).optBoolean("doneToday", false)) {
-                        idx = i;
-                        break;
+            JSONObject target = null;
+            for (int i = 0; i < arr.length(); i++) {
+                JSONObject h = arr.getJSONObject(i);
+                if (h.optLong("id", -1) == habitId) {
+                    target = h;
+                    break;
+                }
+            }
+            if (target == null && arr.length() > 0) {
+                target = arr.getJSONObject(0);
+                if (habitId == -1) {
+                    cfg.edit().putLong("habit_" + appWidgetId, target.optLong("id", 1)).apply();
+                }
+            }
+            if (target != null) {
+                emoji = target.optString("icon", "🎯");
+                colorHex = target.optString("colorHex", "#3b82f6");
+                JSONArray doneDates = target.optJSONArray("doneDates");
+                if (doneDates != null) {
+                    for (int j = 0; j < doneDates.length(); j++) {
+                        if (today.equals(doneDates.optString(j))) {
+                            doneToday = true;
+                            break;
+                        }
                     }
                 }
-                JSONObject h = arr.getJSONObject(idx);
-                emoji = h.optString("icon", "🎯");
-                done = h.optBoolean("doneToday", false);
             }
         } catch (Exception e) {}
 
+        int baseColor;
+        try { baseColor = Color.parseColor(colorHex); } catch (Exception e) { baseColor = 0xFF3B82F6; }
+
+        RemoteViews views = new RemoteViews(context.getPackageName(), R.layout.widget_habit);
         views.setTextViewText(R.id.widget_emoji, emoji);
-        views.setTextViewText(R.id.widget_status, done ? "✓" : "+");
-        views.setTextColor(R.id.widget_status, done ? 0xFF000000 : 0xFF22C55E);
-        if (done) {
-            views.setInt(R.id.widget_root, "setBackgroundResource", R.drawable.widget_bg);
+
+        if (doneToday) {
+            views.setInt(R.id.widget_fill, "setColorFilter", baseColor);
+            views.setInt(R.id.widget_fill, "setImageAlpha", 255);
+            views.setInt(R.id.widget_border, "setColorFilter", baseColor);
+            views.setTextViewText(R.id.widget_badge, "✓");
+            views.setTextColor(R.id.widget_badge, Color.BLACK);
+        } else {
+            views.setInt(R.id.widget_fill, "setColorFilter", Color.parseColor("#1A1A1E"));
+            views.setInt(R.id.widget_fill, "setImageAlpha", 220);
+            views.setInt(R.id.widget_border, "setColorFilter", baseColor);
+            views.setTextViewText(R.id.widget_badge, "+");
+            views.setTextColor(R.id.widget_badge, baseColor);
         }
 
         Intent tapIntent = new Intent(context, HabitWidgetProvider.class);
@@ -113,6 +183,7 @@ public class HabitWidgetProvider extends AppWidgetProvider {
         PendingIntent pi = PendingIntent.getBroadcast(context, appWidgetId, tapIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         views.setOnClickPendingIntent(R.id.widget_root, pi);
+        views.setOnClickPendingIntent(R.id.widget_emoji, pi);
 
         manager.updateAppWidget(appWidgetId, views);
     }
