@@ -78,6 +78,10 @@
     background: rgba(255,255,255,0.06); border: none; color: #a1a1aa; border-radius: 999px;
     padding: 2px 6px; font-size: 9px; font-weight: 600; cursor: pointer;
   }
+  .interval-tag {
+    font-size: 9px; color: var(--accent); background: rgba(var(--accent-rgb), 0.14);
+    border-radius: 6px; padding: 1px 5px; margin-left: 4px; font-weight: 700;
+  }
   .mini-month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: auto; }
   .day-cell {
     aspect-ratio: 1 / 1; border-radius: 5px; background: rgba(var(--card-rgb), 0.14);
@@ -145,6 +149,7 @@
   .empty-msg { text-align: center; color: var(--text-dim); padding: 50px 16px; font-size: 14px; }
   .cat-manage-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: #18181b; border-radius: 12px; margin-bottom: 8px; }
   .reminder-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .field-label { font-size: 12px; color: #8e8e93; display: block; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -172,7 +177,17 @@
       <input class="input-field" style="margin:0;flex:1;" id="newCatInline" placeholder="Новая категория...">
       <button class="btn-accent" onclick="addCategoryFromModal()">+ Добавить</button>
     </div>
-    <label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Напоминание в это время (необязательно)</label>
+    <label class="field-label">Как часто выполнять?</label>
+    <select class="input-field" id="newHabitInterval">
+      <option value="1">Каждый день 🔥</option>
+      <option value="2">Раз в 2 дня</option>
+      <option value="3">Раз в 3 дня</option>
+      <option value="4">Раз в 4 дня</option>
+      <option value="5">Раз в 5 дней</option>
+      <option value="7">Раз в неделю (7 дн.)</option>
+      <option value="14">Раз в 2 недели</option>
+    </select>
+    <label class="field-label">Напоминание в это время (необязательно)</label>
     <input type="time" id="newHabitTime" class="input-field" style="margin-bottom:12px;">
     <input class="input-field" id="emojiSearch" placeholder="Поиск эмодзи (спорт, сон, чтение...)" oninput="renderEmojiGrid()">
     <div class="emoji-grid" id="emojiGrid"></div>
@@ -180,18 +195,28 @@
   </div>
 </div>
 
-<!-- Модалка времени напоминания привычки -->
+<!-- Модалка настроек привычки (время + интервал) -->
 <div class="modal-backdrop" id="reminderModal" onclick="if(event.target===this) closeReminderModal()">
   <div class="modal-sheet">
     <div class="modal-header">
-      <h2 style="font-size:19px;" id="reminderModalTitle">Напоминание</h2>
+      <h2 style="font-size:19px;" id="reminderModalTitle">Настройки привычки</h2>
       <button class="modal-close" onclick="closeReminderModal()">✕</button>
     </div>
-    <label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Время напоминания</label>
+    <label class="field-label">Интервал выполнения</label>
+    <select class="input-field" id="editHabitInterval">
+      <option value="1">Каждый день 🔥</option>
+      <option value="2">Раз в 2 дня</option>
+      <option value="3">Раз в 3 дня</option>
+      <option value="4">Раз в 4 дня</option>
+      <option value="5">Раз в 5 дней</option>
+      <option value="7">Раз в неделю (7 дн.)</option>
+      <option value="14">Раз в 2 недели</option>
+    </select>
+    <label class="field-label">Время напоминания</label>
     <input type="time" id="editHabitTime" class="input-field">
     <div class="row-btns">
-      <button class="btn-primary" style="flex:1;" onclick="saveHabitReminder()">Сохранить</button>
-      <button class="btn-accent" style="background:#27272a;color:#ef4444;" onclick="clearHabitReminder()">Убрать</button>
+      <button class="btn-primary" style="flex:1;" onclick="saveHabitSettings()">Сохранить</button>
+      <button class="btn-accent" style="background:#27272a;color:#ef4444;" onclick="clearHabitReminder()">Убрать время</button>
     </div>
   </div>
 </div>
@@ -208,7 +233,7 @@
 </div>
 
 <script>
-  const STORAGE_KEY = 'habit_pro_v4';
+  const STORAGE_KEY = 'habit_pro_v5';
   const PRESET_COLORS = ['#22c55e','#3b82f6','#8b5cf6','#f97316','#ec4899','#06b6d4','#eab308','#ef4444','#14b8a6','#a855f7'];
   const BACKGROUNDS = [
     { key:'oled', bg:'#050505', card:'#111111', nav:'rgba(24,24,26,0.94)', label:'Чёрный' },
@@ -230,7 +255,6 @@
     { id:'buy1', title:'Первая заморозка', desc:'Купи заморозку в магазине', reward:30 }
   ];
 
-  // База эмодзи с поиском на русском (~120 шт)
   const EMOJI_DB = [
     {e:'📔',k:'дневник запись блокнот'}, {e:'💪',k:'спорт сила мышцы зал'}, {e:'🏋️',k:'турник штанга тренировка'}, {e:'🧘',k:'растяжка йога медитация'},
     {e:'📚',k:'читать книга учеба уроки'}, {e:'🚿',k:'душ холодный вода утро'}, {e:'💧',k:'вода пить жажда стакан'}, {e:'🏃',k:'бег кардио пробежка'},
@@ -247,12 +271,13 @@
     {e:'🩺',k:'здоровье врач'}, {e:'💊',k:'витамины таблетки'}, {e:'🛌',k:'сон кровать лечь рано'}, {e:'🛏️',k:'заправить кровать'}, {e:'🧼',k:'мыть руки гигиена'}, {e:'🪥',k:'зубы чистка'},
     {e:'🧺',k:'стирка одежда'}, {e:'🍽️',k:'посуда мыть'}, {e:'🗑️',k:'мусор вынести'}, {e:'🪴',k:'растения поливать цветы'}, {e:'🐕',k:'собака гулять питомец'}, {e:'🐈',k:'кот питомец'},
     {e:'👨‍👩‍👧',k:'семья время'}, {e:'📞',k:'позвонить родители связь'}, {e:'✉️',k:'почта письмо'}, {e:'🤝',k:'помощь друзья'}, {e:'🎁',k:'подарок добро'}, {e:'🙏',k:'благодарность молитва'},
-    {e:'🧘‍♂️',k:'медитация дыхание'}, {e:'🌬️',k:'дыхание воздух'}, {e:'🧊',k:'холод лед'}, {e:'🔥',k:'огонь стрик жара'}, {e:'⚡',k:'энергия сила'}, {e:'💡',k:'идея свет'}, {e:'📅',k:'календарь план'}, {e:'✅',k:'сделать галочка'}, {e:'❤️',k:'любовь сердце'}, {e:'🧡',k:'добро сердце'}, {e:'⭐',k:'звезда цель'}, {e:'🏆',k:'победа кубок'}, {e:'🥇',k:'медаль первое место'}, {e:'📈',k:'рост прогресс график'}, {e:'📉',k:'меньше отказ'}, {e:'⚖️',k:'вес диета баланс'}, {e:'📏',k:'измерение'}, {e:'💼',k:'работа бизнес'}, {e:'🛠️',k:'ремонт инструмент'}, {e:'🔧',k:'починить'}, {e:'🧹',k:'уборка'}, {e:'🚗',k:'машина вождение'}, {e:'✈️',k:'путешествие самолет'}, {e:'🏕️',k:'поход природа'}, {e:'🌊',k:'море океан'}, {e:'🏔️',k:'горы поход'}, {e:'🌲',k:'лес природа'}, {e:'🌱',k:'рост растение начало'}, {e:'🍀',k:'удача'}, {e:'🎵',k:'музыка песня'}, {e:'🎧',k:'наушники аудио подкаст'}, {e:'📷',k:'фото камера'}, {e:'🎬',k:'видео фильм'}, {e:'🧵',k:'шитье рукоделие'}, {e:'🪵',k:'дерево работа'}, {e:'🔨',k:'молоток'}, {e:'🍲',k:'суп готовить'}, {e:'🥩',k:'мясо белок'}, {e:'🍞',k:'хлеб выпечка'}, {e:'🍰',k:'сладкое сахар отказ'}, {e:'🚫',k:'запрет отказ'}, {e:'🛑',k:'стоп'}, {e:'🔄',k:'повторение привычка'}, {e:'⏳',k:'время таймер'}, {e:'⏱️',k:'секундомер тренировка'}
+    {e:'🧘‍♂️',k:'медитация дыхание'}, {e:'🌬️',k:'дыхание воздух'}, {e:'🧊',k:'холод лед'}, {e:'🔥',k:'огонь стрик жара'}, {e:'⚡',k:'энергия сила'}, {e:'💡',k:'идея свет'}, {e:'📅',k:'календарь план'}, {e:'✅',k:'сделать галочка'}, {e:'❤️',k:'любовь сердце'}, {e:'🧡',k:'добро сердце'}, {e:'⭐',k:'звезда цель'}, {e:'🏆',k:'победа кубок'}, {e:'🥇',k:'медаль первое место'}, {e:'📈',k:'рост прогресс график'}, {e:'📉',k:'меньше отказ'}, {e:'⚖️',k:'вес диета баланс'}, {e:'📏',k:'измерение'}, {e:'💼',k:'работа бизнес'}, {e:'🛠️',k:'ремонт инструмент'}, {e:'🔧',k:'починить'}, {e:'🚗',k:'машина вождение'}, {e:'✈️',k:'путешествие самолет'}, {e:'🏕️',k:'поход природа'}, {e:'🌊',k:'море океан'}, {e:'🏔️',k:'горы поход'}, {e:'🌲',k:'лес природа'}, {e:'🌱',k:'рост растение начало'}, {e:'🍀',k:'удача'}, {e:'🎵',k:'музыка песня'}, {e:'🎧',k:'наушники аудио подкаст'}, {e:'📷',k:'фото камера'}, {e:'🎬',k:'видео фильм'}, {e:'🧵',k:'шитье рукоделие'}, {e:'🪵',k:'дерево работа'}, {e:'🔨',k:'молоток'}, {e:'🍲',k:'суп готовить'}, {e:'🥩',k:'мясо белок'}, {e:'🍞',k:'хлеб выпечка'}, {e:'🍰',k:'сладкое сахар отказ'}, {e:'🚫',k:'запрет отказ'}, {e:'🛑',k:'стоп'}, {e:'🔄',k:'повторение привычка'}, {e:'⏳',k:'время таймер'}, {e:'⏱️',k:'секундомер тренировка'}
   ];
 
   function todayStr() { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
   function dateStr(y,m,day) { return `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`; }
   function addDays(str,delta) { const [y,m,d]=str.split('-').map(Number); const dt=new Date(y,m-1,d+delta); return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`; }
+  function diffDays(a,b) { const [y1,m1,d1]=a.split('-').map(Number); const [y2,m2,d2]=b.split('-').map(Number); return Math.round((new Date(y1,m1-1,d1)-new Date(y2,m2-1,d2))/86400000); }
   function hexToRgb(hex) { const c=hex.replace('#',''); const n=parseInt(c,16); return `${(n>>16)&255}, ${(n>>8)&255}, ${n&255}`; }
 
   function defaultState() {
@@ -266,19 +291,18 @@
   }
   let state = defaultState();
   try {
-    let saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) saved = localStorage.getItem('habit_pro_v3');
+    let saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('habit_pro_v4');
     if (saved) {
       const p = JSON.parse(saved);
       state = Object.assign(defaultState(), p);
       state.settings = Object.assign(defaultState().settings, p.settings || {});
       state.globalReminder = Object.assign(defaultState().globalReminder, p.globalReminder || {});
+      state.habits.forEach(h => { if (!h.interval) h.interval = 1; });
     }
   } catch(e){}
 
   function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
-  // Синхронизация с виджетом и уведомлениями
   function pushToNative() {
     if (!window.AndroidBridge) return;
     try {
@@ -287,8 +311,11 @@
         id: h.id,
         name: h.name,
         icon: h.icon,
-        colorHex: h.colorHex,
+        colorHex: h.colorHex || '#3b82f6',
+        interval: h.interval || 1,
         doneToday: !!h.done[today],
+        doneDates: Object.keys(h.done).filter(k => h.done[k]),
+        frozenDates: Object.keys(h.frozen).filter(k => h.frozen[k]),
         reminderTime: h.reminderTime || ''
       }));
       window.AndroidBridge.saveHabitsJson(JSON.stringify(summary));
@@ -299,33 +326,67 @@
   function syncWidgetMarks() {
     if (!window.AndroidBridge) return;
     try {
-      const raw = window.AndroidBridge.consumeWidgetMarks();
+      const raw = window.AndroidBridge.consumeWidgetActions();
       if (!raw || raw === '{}') return;
-      const marks = JSON.parse(raw);
-      const keys = Object.keys(marks);
-      if (keys.length === 0) return;
-      keys.forEach(idStr => {
+      const actions = JSON.parse(raw);
+      let changed = false;
+      Object.keys(actions).forEach(idStr => {
         const id = Number(idStr);
-        const date = marks[idStr];
+        const act = actions[idStr];
         const h = state.habits.find(x => x.id === id);
-        if (h && date && !h.done[date]) h.done[date] = true;
+        if (h && act && act.date) {
+          if (act.done) h.done[act.date] = true;
+          else delete h.done[act.date];
+          changed = true;
+        }
       });
-      save();
+      if (changed) {
+        checkQuests();
+        save();
+        pushToNative();
+        render();
+      }
     } catch(e){}
   }
+  window.syncWidgetMarks = syncWidgetMarks;
 
   function reconcileFreezes() {
-    const today=todayStr(), yesterday=addDays(today,-1);
-    state.habits.forEach(h=>{
-      const start=h.createdAt||today; if(start>=today) return;
-      let cur=start, chain=false;
-      while(cur<=yesterday){
-        if(h.done[cur]||h.frozen[cur]) chain=true;
-        else { if(chain){ if(state.freezes>0){ state.freezes--; h.frozen[cur]=true; } else chain=false; } }
-        cur=addDays(cur,1);
+    const today = todayStr(), yesterday = addDays(today, -1);
+    state.habits.forEach(h => {
+      const interval = Math.max(1, Number(h.interval) || 1);
+      const dates = [...Object.keys(h.done).filter(d=>h.done[d]), ...Object.keys(h.frozen).filter(d=>h.frozen[d])]
+        .filter(d => d <= yesterday).sort();
+      if (dates.length === 0) return;
+
+      let cur = dates[0];
+      let idx = 1;
+      while (cur < yesterday) {
+        const nextDue = addDays(cur, interval);
+        if (nextDue > yesterday) break;
+
+        let nextDone = null;
+        for (let i = idx; i < dates.length; i++) {
+          if (dates[i] > cur && dates[i] <= nextDue) {
+            nextDone = dates[i];
+          }
+        }
+        if (nextDone) {
+          cur = nextDone;
+          idx = dates.indexOf(nextDone) + 1;
+        } else {
+          if (state.freezes > 0) {
+            state.freezes--;
+            h.frozen[nextDue] = true;
+            cur = nextDue;
+          } else {
+            h.brokenAt = nextDue;
+            break;
+          }
+        }
       }
     });
-    state.lastReconcileDate=today; save();
+    state.lastReconcileDate = today;
+    save();
   }
 
   function applyTheme() {
@@ -339,7 +400,28 @@
     document.documentElement.style.setProperty('--nav-bg',bgObj.nav);
   }
   function vibrate(ms=12){ if(navigator.vibrate) navigator.vibrate(ms); }
-  function getStreak(h){ let count=0, cur=todayStr(); if(!(h.done[cur]||h.frozen[cur])) cur=addDays(cur,-1); while(h.done[cur]||h.frozen[cur]){ count++; cur=addDays(cur,-1); } return count; }
+
+  function getStreak(h) {
+    const today = todayStr();
+    const interval = Math.max(1, Number(h.interval) || 1);
+    let dates = [...Object.keys(h.done).filter(d=>h.done[d]), ...Object.keys(h.frozen).filter(d=>h.frozen[d])]
+      .filter(d => d <= today)
+      .sort();
+    if (h.brokenAt) {
+      dates = dates.filter(d => d >= h.brokenAt);
+    }
+    if (dates.length === 0) return 0;
+    const last = dates[dates.length - 1];
+    if (diffDays(today, last) > interval) return 0;
+
+    let count = 1;
+    for (let i = dates.length - 1; i > 0; i--) {
+      if (diffDays(dates[i], dates[i - 1]) <= interval) count++;
+      else break;
+    }
+    return count;
+  }
+
   function totalCompletions(){ return state.habits.reduce((s,h)=>s+Object.keys(h.done).filter(k=>h.done[k]).length,0); }
   function todayCompletions(){ const t=todayStr(); return state.habits.filter(h=>h.done[t]).length; }
   function maxStreak(){ return state.habits.reduce((m,h)=>Math.max(m,getStreak(h)),0); }
@@ -347,10 +429,17 @@
   function checkQuests(){ let ch=false; QUESTS.forEach(q=>{ if(!state.claimedQuests[q.id]&&isQuestDone(q)){ state.claimedQuests[q.id]=true; state.coins+=q.reward; state.rewardQueue.push(q.id); ch=true; } }); if(ch) save(); }
 
   function toggleDone(habitId, dStr) {
-    if(dStr>todayStr()) return; const h=state.habits.find(x=>x.id===habitId); if(!h) return;
-    if(h.frozen[dStr]) delete h.frozen[dStr]; else if(h.done[dStr]) delete h.done[dStr]; else h.done[dStr]=true;
+    if(dStr>todayStr()) return;
+    const h=state.habits.find(x=>x.id===habitId); if(!h) return;
+    if(h.frozen[dStr]) delete h.frozen[dStr];
+    else if(h.done[dStr]) delete h.done[dStr];
+    else {
+      h.done[dStr]=true;
+      if (h.brokenAt && dStr >= h.brokenAt) delete h.brokenAt;
+    }
     vibrate(); checkQuests(); save(); pushToNative(); render();
   }
+
   function buyFreeze(count,price){ if(state.coins<price){ alert('Недостаточно монет 🪙'); return; } state.coins-=price; state.freezes+=count; state.boughtFreezeOnce=true; vibrate(20); checkQuests(); save(); pushToNative(); render(); }
   function continueReward(){ if(state.rewardQueue.length>0){ state.rewardQueue.shift(); save(); render(); } }
   function switchTab(tab){ if(state.currentTab===tab) return; state.currentTab=tab; save(); try{history.pushState({tab},'');}catch(e){} render(); }
@@ -366,23 +455,25 @@
   }
   function pickEmoji(e){ selectedEmoji=e; renderEmojiGrid(); }
   function refreshCategorySelect(){ const sel=document.getElementById('newHabitCat'); sel.innerHTML='<option value="">Без категории</option>'+state.categories.map(c=>`<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); }
-  function openAddModal(){ selectedEmoji=EMOJI_DB[Math.floor(Math.random()*EMOJI_DB.length)].e; document.getElementById('newHabitName').value=''; document.getElementById('newCatInline').value=''; document.getElementById('newHabitTime').value=''; document.getElementById('emojiSearch').value=''; refreshCategorySelect(); renderEmojiGrid(); document.getElementById('addModal').classList.add('open'); try{history.pushState({modal:'add'},'');}catch(e){} }
+  function openAddModal(){ selectedEmoji=EMOJI_DB[Math.floor(Math.random()*EMOJI_DB.length)].e; document.getElementById('newHabitName').value=''; document.getElementById('newCatInline').value=''; document.getElementById('newHabitTime').value=''; document.getElementById('newHabitInterval').value='1'; document.getElementById('emojiSearch').value=''; refreshCategorySelect(); renderEmojiGrid(); document.getElementById('addModal').classList.add('open'); try{history.pushState({modal:'add'},'');}catch(e){} }
   function closeAddModal(fromBack=false){ document.getElementById('addModal').classList.remove('open'); if(!fromBack){ try{history.back();}catch(e){} } }
   function addCategoryFromModal(){ const inp=document.getElementById('newCatInline'); const name=inp.value.trim(); if(!name) return; if(!state.categories.includes(name)){ state.categories.push(name); save(); } inp.value=''; refreshCategorySelect(); document.getElementById('newHabitCat').value=name; }
   function addCategoryPrompt(){ const name=prompt('Название новой категории:'); if(!name) return; const clean=name.trim(); if(!clean) return; if(!state.categories.includes(clean)){ state.categories.push(clean); save(); render(); } }
-  function deleteCategory(name){ if(!confirm(`Удалить категорию "${name}"?`)) return; state.categories=state.categories.filter(c=>c!==name); state.habits.forEach(h=>{if(h.cat===name)h.cat='';}); if(state.activeCategory===name)state.activeCategory='all'; save(); render(); }
+  function deleteCategory(name){ if(!confirm(`Удалить категорию "${name}"?`)) return; state.categories=state.categories.filter(c=>c!==name); state.habits.forEach(h=>{if(h.cat===name)h.cat='';}); if(state.activeCategory===name)state.activeCategory='all'; save(); pushToNative(); render(); }
 
   function createHabit() {
     const name=document.getElementById('newHabitName').value.trim();
     const cat=document.getElementById('newHabitCat').value;
+    const interval=Number(document.getElementById('newHabitInterval').value)||1;
     const time=document.getElementById('newHabitTime').value;
     if(!name){ alert('Введи название привычки'); return; }
     const colorIdx=Math.floor(Math.random()*PRESET_COLORS.length);
     const id=Date.now();
-    state.habits.push({ id, name, cat, icon:selectedEmoji, colorHex:PRESET_COLORS[colorIdx], createdAt:todayStr(), done:{}, frozen:{}, reminderTime:time||'' });
+    state.habits.push({ id, name, cat, interval, icon:selectedEmoji, colorHex:PRESET_COLORS[colorIdx], createdAt:todayStr(), done:{}, frozen:{}, reminderTime:time||'' });
     vibrate(15); checkQuests(); save(); pushToNative();
     if(time && window.AndroidBridge){ const [h,m]=time.split(':').map(Number); window.AndroidBridge.scheduleHabitReminder(id, name, h, m); }
     closeAddModal();
+    render();
   }
   function deleteHabit(id){ const h=state.habits.find(x=>x.id===id); if(!h) return; if(!confirm(`Удалить привычку "${h.name}"?`)) return; state.habits=state.habits.filter(x=>x.id!==id); if(window.AndroidBridge) window.AndroidBridge.cancelHabitReminder(id); save(); pushToNative(); render(); }
 
@@ -391,8 +482,9 @@
     const h = state.habits.find(x => x.id === id);
     if (!h) return;
     editingReminderHabitId = id;
-    document.getElementById('reminderModalTitle').textContent = '⏰ ' + h.name;
+    document.getElementById('reminderModalTitle').textContent = '⚙️ ' + h.name;
     document.getElementById('editHabitTime').value = h.reminderTime || '';
+    document.getElementById('editHabitInterval').value = String(h.interval || 1);
     document.getElementById('reminderModal').classList.add('open');
     try { history.pushState({modal:'reminder'}, ''); } catch(e){}
   }
@@ -401,11 +493,14 @@
     editingReminderHabitId = null;
     if (!fromBack) { try { history.back(); } catch(e){} }
   }
-  function saveHabitReminder() {
+  function saveHabitSettings() {
     const h = state.habits.find(x => x.id === editingReminderHabitId);
     if (!h) return;
     const tm = document.getElementById('editHabitTime').value;
+    const interval = Number(document.getElementById('editHabitInterval').value) || 1;
     h.reminderTime = tm || '';
+    h.interval = interval;
+    delete h.brokenAt;
     save(); pushToNative();
     if (window.AndroidBridge) {
       if (tm) {
@@ -416,6 +511,7 @@
       }
     }
     closeReminderModal();
+    reconcileFreezes();
     render();
   }
   function clearHabitReminder() {
@@ -454,13 +550,14 @@
           ${filtered.map(h=>{
             const color=h.colorHex||'#3b82f6'; const rgb=state.settings.brightCards?hexToRgb(color):'170,170,180';
             const streak=getStreak(h); const doneToday=!!h.done[today];
+            const interval = h.interval || 1;
             return `
               <div class="habit-card" style="--card-rgb: ${rgb}">
                 <div class="habit-top">
                   <div class="habit-head-left">
                     <div class="habit-icon-circle ${doneToday?'done-today':''}" style="--card-rgb: ${rgb}" onclick="toggleDone(${h.id},'${today}')" title="Отметить сегодня">${doneToday?'✓':h.icon}</div>
                     <div class="habit-titles">
-                      <div class="habit-name">${escapeHtml(h.name)}</div>
+                      <div class="habit-name">${escapeHtml(h.name)}${interval>1?`<span class="interval-tag">${interval}д</span>`:''}</div>
                       <div class="habit-month">${ml}</div>
                     </div>
                   </div>
@@ -523,7 +620,7 @@
       <div class="section-box">
         <div class="section-title">🔔 Общее напоминание</div>
         <div class="reminder-row"><span>Включить общее напоминание</span><input type="checkbox" id="globalReminderToggle" ${state.globalReminder.enabled?'checked':''} onchange="saveGlobalReminder()"></div>
-        <label style="font-size:12px;color:#8e8e93;display:block;margin-bottom:4px;">Время общего напоминания</label>
+        <label class="field-label">Время общего напоминания</label>
         <input type="time" id="globalReminderTime" class="input-field" value="${state.globalReminder.time||'09:00'}" onchange="saveGlobalReminder()">
       </div>
       <div class="section-box"><div class="section-title">📂 Категории</div><div class="row-btns"><input class="input-field" style="margin:0;flex:1;" id="optNewCat" placeholder="Новая категория..."><button class="btn-accent" onclick="addCategoryFromOptions()">+ Добавить</button></div>${state.categories.length===0?'<p style="font-size:13px;color:var(--text-dim);">Категорий пока нет</p>':''}${state.categories.map(c=>`<div class="cat-manage-row"><span>${escapeHtml(c)}</span><button class="del-habit-btn" onclick="deleteCategory('${escapeHtml(c)}')">✕</button></div>`).join('')}</div>
@@ -580,7 +677,6 @@
   });
   try{ history.replaceState({tab:'month'},''); }catch(e){}
 
-  // При старте: подтянуть отметки из виджета и перепланировать уведомления
   reconcileFreezes();
   checkQuests();
   syncWidgetMarks();
