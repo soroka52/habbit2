@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:scaleType="fitXY"
         android:src="@drawable/widget_fill"
-        android:alpha="40" />
+        android:alpha="0.4" />
 
     <ImageView
         android:id="@+id/widget_border"
